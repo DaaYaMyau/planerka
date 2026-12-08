@@ -1,6 +1,7 @@
 <% content_for :title, t("devise.sessions.new.sign_in") %>
 
 <%= render layout: "components/superorganisms/content_page", locals: { title: t("devise.sessions.new.sign_in"), narrow: true } do %>
+  <p class="A_Text">Новый аккаунт можно создать по ссылке из приглашения.</p>
   <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "O_Form" }) do |f| %>
     <div class="M_FormField">
       <%= f.label :email, class: "A_Label" %>

@@ -1,0 +1,58 @@
+<% content_for :title, "Редакционная аналитика" %>
+
+<%= render layout: "components/superorganisms/content_page", locals: { title: "Редакционная аналитика" } do %>
+  <%= link_to "Назад в профиль", profile_path, class: "A_TextLink A_Text" %>
+
+  <section class="W_Card" aria-labelledby="editorial-topics">
+    <h2 class="A_Heading" id="editorial-topics">Темы историй</h2>
+    <% if @topics.any? %>
+      <table class="C_Table C_TableWrap">
+        <thead>
+          <tr>
+            <th class="A_TableHead" scope="col">Тема</th>
+            <th class="A_TableHead A_TableNumber" scope="col">Опубликованные истории</th>
+            <th class="A_TableHead A_TableNumber" scope="col">Полезные ответы</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @topics.each do |topic| %>
+            <tr>
+              <th class="A_TableCell" scope="row"><%= topic.name %></th>
+              <td class="A_TableCell A_TableNumber"><%= topic.published_stories_count %></td>
+              <td class="A_TableCell A_TableNumber"><%= topic.useful_answers_count %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="A_Text">Пока нет опубликованных историй с темами.</p>
+    <% end %>
+  </section>
+
+  <section class="W_Card" aria-labelledby="editorial-articles">
+    <h2 class="A_Heading" id="editorial-articles">Редакционные статьи</h2>
+    <% if @articles.any? %>
+      <p class="A_Text">Счётчик учитывает открытия страницы, включая повторные.</p>
+      <table class="C_Table C_TableWrap">
+        <thead>
+          <tr>
+            <th class="A_TableHead" scope="col">Статья</th>
+            <th class="A_TableHead A_TableNumber" scope="col">Просмотры</th>
+            <th class="A_TableHead A_TableNumber" scope="col">Отметки «Полезно»</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @articles.each do |article| %>
+            <tr>
+              <th class="A_TableCell" scope="row"><%= link_to article.title, article, class: "A_TextLink" %></th>
+              <td class="A_TableCell A_TableNumber"><%= article.views_count %></td>
+              <td class="A_TableCell A_TableNumber"><%= article.usefulness_count %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="A_Text">Пока нет редакционных статей.</p>
+    <% end %>
+  </section>
+<% end %>

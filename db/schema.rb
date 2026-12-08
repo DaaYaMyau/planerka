@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_110000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -39,6 +39,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "article_tags", force: :cascade do |t|
+    t.integer "article_id", null: false
+    t.integer "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["article_id", "tag_id"], name: "index_article_tags_on_article_id_and_tag_id", unique: true
+    t.index ["article_id"], name: "index_article_tags_on_article_id"
+    t.index ["tag_id"], name: "index_article_tags_on_tag_id"
+  end
+
   create_table "articles", force: :cascade do |t|
     t.string "title"
     t.string "slug"
@@ -46,6 +56,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "views_count", default: 0, null: false
+    t.check_constraint "views_count >= 0", name: "articles_nonnegative_views_count"
   end
 
   create_table "bookmarks", force: :cascade do |t|
@@ -96,6 +108,37 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_company_representatives_on_company_id"
     t.index ["user_id"], name: "index_company_representatives_on_user_id"
+  end
+
+  create_table "invites", force: :cascade do |t|
+    t.integer "inviter_id"
+    t.integer "invitee_id"
+    t.string "email", null: false
+    t.string "token_digest", null: false
+    t.datetime "expires_at", null: false
+    t.datetime "accepted_at"
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["invitee_id"], name: "index_invites_on_invitee_id", unique: true
+    t.index ["inviter_id"], name: "index_invites_on_inviter_id"
+    t.index ["token_digest"], name: "index_invites_on_token_digest", unique: true
+    t.check_constraint "accepted_at IS NULL OR revoked_at IS NULL", name: "invites_accepted_or_revoked"
+    t.check_constraint "invitee_id IS NULL OR accepted_at IS NOT NULL", name: "invites_invitee_requires_acceptance"
+  end
+
+  create_table "paperclip_transactions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "amount", null: false
+    t.string "reason", null: false
+    t.string "source_key", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "source_key"], name: "index_paperclip_transactions_on_user_id_and_source_key", unique: true
+    t.index ["user_id"], name: "index_paperclip_transactions_on_user_id"
+    t.check_constraint "amount != 0", name: "paperclip_transactions_nonzero_amount"
+    t.check_constraint "length(trim(reason)) > 0", name: "paperclip_transactions_reason_present"
+    t.check_constraint "length(trim(source_key)) > 0", name: "paperclip_transactions_source_key_present"
   end
 
   create_table "profiles", force: :cascade do |t|
@@ -182,6 +225,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
     t.string "color"
   end
 
+  create_table "topic_reputations", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "tag_id", null: false
+    t.integer "score", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["tag_id"], name: "index_topic_reputations_on_tag_id"
+    t.index ["user_id", "tag_id"], name: "index_topic_reputations_on_user_id_and_tag_id", unique: true
+    t.index ["user_id"], name: "index_topic_reputations_on_user_id"
+  end
+
+  create_table "usefulnesses", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "usefulable_type", null: false
+    t.integer "usefulable_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["usefulable_type", "usefulable_id"], name: "index_usefulnesses_on_usefulable"
+    t.index ["user_id", "usefulable_type", "usefulable_id"], name: "idx_on_user_id_usefulable_type_usefulable_id_cd60f621c2", unique: true
+    t.index ["user_id"], name: "index_usefulnesses_on_user_id"
+    t.check_constraint "usefulable_type IN ('Comment', 'Article')", name: "usefulnesses_supported_type"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -191,6 +257,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "is_admin", default: false, null: false
+    t.boolean "can_issue_invites", default: false, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -208,6 +275,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "article_tags", "articles"
+  add_foreign_key "article_tags", "tags"
   add_foreign_key "bookmarks", "stories"
   add_foreign_key "bookmarks", "users"
   add_foreign_key "comments", "stories"
@@ -215,6 +284,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
   add_foreign_key "companies", "users", column: "created_by_id"
   add_foreign_key "company_representatives", "companies"
   add_foreign_key "company_representatives", "users"
+  add_foreign_key "invites", "users", column: "invitee_id", on_delete: :nullify
+  add_foreign_key "invites", "users", column: "inviter_id", on_delete: :nullify
+  add_foreign_key "paperclip_transactions", "users"
   add_foreign_key "profiles", "tags", column: "profession_id"
   add_foreign_key "profiles", "users"
   add_foreign_key "review_replies", "reviews"
@@ -226,6 +298,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_123027) do
   add_foreign_key "stories", "users"
   add_foreign_key "story_tags", "stories"
   add_foreign_key "story_tags", "tags"
+  add_foreign_key "topic_reputations", "tags"
+  add_foreign_key "topic_reputations", "users"
+  add_foreign_key "usefulnesses", "users"
   add_foreign_key "votes", "stories"
   add_foreign_key "votes", "users"
 end

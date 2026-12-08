@@ -74,6 +74,14 @@
   color: var(--Blue);
 }
 
+.W_CardForm .A_Input {
+  border: 1rem solid var(--Violet);
+}
+
+.W_CardForm .M_FormErrors {
+  color: var(--Violet);
+}
+
 .W_ErrorFolder {
   position: absolute;
   left: 533.85rem;

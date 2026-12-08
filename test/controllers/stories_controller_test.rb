@@ -11,6 +11,36 @@ class StoriesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "под историей до трёх статей в порядке совпадений тем и пользы" do
+    salary = tags(:salary)
+    overtime = Tag.create!(name: "переработки", kind: :topic)
+    @published.tags << overtime
+
+    two_topics = articles(:overtime)
+    two_topics.tags = [ salary, overtime ]
+    more_useful = articles(:trial)
+    more_useful.tags = [ salary ]
+    users(:anna).usefulnesses.create!(usefulable: more_useful)
+    users(:boris).usefulnesses.create!(usefulable: more_useful)
+    one_topic = Article.create!(title: "О зарплате", slug: "o-zarplate", tags: [ salary ])
+    Article.create!(title: "Ещё о зарплате", slug: "esche-o-zarplate", tags: [ salary ])
+    Article.create!(title: "О дизайне", slug: "o-dizayne", tags: [ tags(:design) ])
+
+    get story_url(@published)
+
+    assert_select "section[aria-labelledby='article-recommendations-heading'] a", count: 3 do |links|
+      assert_equal [ two_topics, more_useful, one_topic ].map { |article| article_path(article) },
+                   links.map { |link| link["href"] }
+    end
+  end
+
+  test "общей профессии без общей темы недостаточно, блок скрыт" do
+    articles(:overtime).tags << tags(:design)
+
+    get story_url(@published)
+    assert_select "#article-recommendations-heading", count: 0
+  end
+
   test "на странице истории заголовок — h1, порядок «автор · грейд · дата», без висящего «|»" do
     get story_url(@published)
 

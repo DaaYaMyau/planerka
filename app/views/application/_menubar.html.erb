@@ -28,7 +28,6 @@
       <%= link_to "Выйти", destroy_user_session_path, class: "A_Link", data: { "turbo-method": :delete } %>
     <% elsif !Rails.configuration.x.teaser %>
       <%= link_to "Войти", new_user_session_path, class: "A_Link" %>
-      <%= link_to "Регистрация", new_user_registration_path, class: "A_Link" %>
     <% end %>
   </div>
 </nav>

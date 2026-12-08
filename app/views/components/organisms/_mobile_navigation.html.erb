@@ -6,7 +6,7 @@
                   "рассказать историю" => (new_story_path if open), "профиль" => (profile_path if open)) %>
 <% elsif !teaser %>
   <% links.merge!("разобраться" => articles_path, "отзывы" => companies_path, "рассказать историю" => new_story_path,
-                  "войти" => new_user_session_path, "регистрация" => new_user_registration_path) %>
+                  "войти" => new_user_session_path) %>
 <% end %>
 <div class="O_MobileNavigation" data-controller="menu" data-action="keydown.esc@window->menu#close">
   <div class="M_MobileHeader">

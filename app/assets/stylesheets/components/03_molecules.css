@@ -870,6 +870,36 @@ button.M_Tag {
   width: 1114rem;
 }
 
+.M_PublicProfileHeader {
+  display: flex;
+  align-items: center;
+  gap: 20rem;
+  overflow-wrap: anywhere;
+}
+
+.M_ProfileMetric {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8rem;
+  padding: 18rem;
+  border: 1rem solid color-mix(in srgb, var(--Violet) 35%, var(--White));
+  border-radius: var(--RadiusM);
+  overflow-wrap: anywhere;
+}
+
+.M_ProfileTopic {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+.M_ProfileSuggestion {
+  padding: 16rem;
+  border: 1rem solid color-mix(in srgb, var(--Violet) 35%, var(--White));
+  border-radius: var(--RadiusM);
+}
+
 .M_TagWide {
   justify-content: center;
   width: 184rem;

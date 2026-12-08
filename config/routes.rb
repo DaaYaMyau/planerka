@@ -1,7 +1,15 @@
 Rails.application.routes.draw do
+  namespace :api, defaults: { format: :json } do
+    namespace :v1 do
+      resources :reflection_cards, only: :index
+    end
+  end
+
   resources :stories do
     resources :votes, only: :create
-    resources :comments, only: %i[ create destroy ]
+    resources :comments, only: %i[ create destroy ] do
+      resource :usefulness, only: %i[ create destroy ]
+    end
     resource :bookmark, only: %i[ create destroy ]
   end
   resources :companies do
@@ -14,9 +22,22 @@ Rails.application.routes.draw do
   resources :company_representatives, only: %i[ show update ]
   resources :subscriptions, only: :create
   resources :tags
-  resources :articles
-  devise_for :users, skip: (Rails.configuration.x.teaser ? [ :registrations ] : [])
+  resources :articles do
+    resource :usefulness, only: %i[ create destroy ]
+  end
+  devise_for :users, skip: :registrations
+  devise_scope :user do
+    get "/users/edit", to: "devise/registrations#edit", as: :edit_user_registration
+    patch "/users", to: "devise/registrations#update", as: :user_registration
+    put "/users", to: "devise/registrations#update"
+    delete "/users", to: "devise/registrations#destroy"
+  end
+  resources :invites, only: %i[ index create destroy ]
+  get "/accept-invite", to: "invite_acceptances#show", as: :accept_invite
+  post "/accept-invite", to: "invite_acceptances#create"
   namespace :admin do
+    resource :invitation_permission, only: :update, controller: "invitation_permissions"
+    resource :editorial_analytics, only: :show, controller: "editorial_analytics"
     resources :stories, only: :index
     resources :subscriptions, only: :index
   end
@@ -39,4 +60,5 @@ Rails.application.routes.draw do
   get "rules", to: "pages#rules"
   get "privacy", to: "pages#privacy"
   resource :profile, only: %i[ show edit update ]
+  resources :public_profiles, path: "people", only: :show
 end

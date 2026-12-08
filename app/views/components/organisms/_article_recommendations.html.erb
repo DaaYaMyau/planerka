@@ -1,0 +1,11 @@
+<% articles = Article.accessible_by(current_ability, :read).recommended_for(story).to_a %>
+<% if articles.any? %>
+  <section class="W_Card" aria-labelledby="article-recommendations-heading">
+    <h2 class="A_Heading" id="article-recommendations-heading">Что почитать по теме</h2>
+    <ul class="C_RowList">
+      <% articles.each do |article| %>
+        <li class="M_ListRow"><%= link_to article.title, article, class: "A_TextLink A_Text" %></li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

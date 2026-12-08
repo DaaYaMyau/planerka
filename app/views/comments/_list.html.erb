@@ -1,17 +1,32 @@
 <% if comments.empty? %>
   <p class="A_Text">Пока никто не прокомментировал</p>
 <% else %>
+  <% can_mark = can?(:create, Usefulness) %>
+  <% marked_ids = current_user.usefulnesses.where(usefulable_type: Comment.polymorphic_name, usefulable_id: comments.map(&:id)).pluck(:usefulable_id).to_set if can_mark %>
   <div class="C_CommentList">
     <% comments.each do |comment| %>
       <article class="W_Card" id="<%= dom_id comment %>">
+        <% author_profile = comment.user.profile %>
+        <% posted_at = comment.created_at.strftime("%d.%m.%Y %H:%M") %>
         <%= render "components/molecules/story_author", user: comment.user,
-                   text: "#{comment.user.display_name} · #{comment.created_at.strftime("%d.%m.%Y %H:%M")}" %>
+                   text: author_profile ? author_profile.nickname : "#{comment.user.display_name} · #{posted_at}",
+                   profile_path: (public_profile_path(author_profile) if author_profile), details: " · #{posted_at}" %>
 
         <%= simple_format comment.body, class: "A_Text" %>
 
-        <% if can? :destroy, comment %>
-          <%= button_to "Удалить", story_comment_path(comment.story_id, comment), method: :delete, class: "A_LinkButton",
-                        form_class: "W_InlineForm", form: { data: { turbo_confirm: "Удалить комментарий?" } } %>
+        <% show_usefulness = can_mark && comment.user_id != current_user.id %>
+        <% can_delete = can?(:destroy, comment) %>
+        <% if show_usefulness || can_delete %>
+          <div class="M_FormActions">
+            <% if show_usefulness %>
+              <%= render "components/molecules/usefulness_button", path: story_comment_usefulness_path(comment.story_id, comment),
+                         marked: marked_ids.include?(comment.id), on_card: true %>
+            <% end %>
+            <% if can_delete %>
+              <%= button_to "Удалить", story_comment_path(comment.story_id, comment), method: :delete, class: "A_LinkButton",
+                            form_class: "W_InlineForm", form: { data: { turbo_confirm: "Удалить комментарий?" } } %>
+            <% end %>
+          </div>
         <% end %>
       </article>
     <% end %>

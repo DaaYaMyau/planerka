@@ -1,5 +1,6 @@
 class ArticlesController < ApplicationController
   load_and_authorize_resource find_by: :slug
+  after_action :record_view, only: :show
 
   # GET /articles or /articles.json
   def index
@@ -59,6 +60,13 @@ class ArticlesController < ApplicationController
   end
 
   private
+    def record_view
+      return unless request.get? && request.format.html? && response.status == 200
+      return if [ request.headers["Sec-Purpose"], request.headers["X-Sec-Purpose"] ].compact.any? { |purpose| purpose.include?("prefetch") }
+
+      Article.update_counters(@article.id, views_count: 1)
+    end
+
     # Only allow a list of trusted parameters through.
     def article_params
       params.expect(article: [ :title, :slug, :summary, :body ])

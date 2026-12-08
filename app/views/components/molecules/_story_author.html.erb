@@ -5,5 +5,11 @@
   <% else %>
     <%= image_tag local_assigns[:light] ? "feed/avatar_light.svg" : "feed/avatar.svg", alt: "", class: "A_AuthorAvatar" %>
   <% end %>
-  <span class="A_TextSmall"><%= text %></span>
+  <span class="A_TextSmall">
+    <% if local_assigns[:profile_path] %>
+      <%= link_to text, profile_path, class: "A_TextLink" %><%= local_assigns[:details] %>
+    <% else %>
+      <%= text %>
+    <% end %>
+  </span>
 </div>

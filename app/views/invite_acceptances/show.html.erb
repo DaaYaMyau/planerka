@@ -1,0 +1,45 @@
+<% content_for :title, "Приглашение на Планёрку" %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
+<%= render layout: "components/superorganisms/content_page", locals: { title: "Приглашение на Планёрку", narrow: true } do %>
+  <div class="W_Card W_CardForm">
+    <% case @invite&.status %>
+    <% when :active %>
+      <% if user_signed_in? %>
+        <p class="A_Text">Выйдите из текущего аккаунта, затем снова откройте ссылку из приглашения.</p>
+        <%= button_to "Выйти", destroy_user_session_path, method: :delete, class: "A_PillButton" %>
+      <% else %>
+        <%= form_with model: @user, url: accept_invite_path, class: "O_Form", data: { turbo: false } do |form| %>
+          <%= hidden_field_tag :token, @token %>
+          <%= render "devise/shared/error_messages", resource: @user %>
+          <div class="M_FormField">
+            <%= label_tag :invited_email, "Почта из приглашения", class: "A_Label" %>
+            <%= email_field_tag :invited_email, @invite.email, readonly: true, autocomplete: "username", class: "A_Input" %>
+          </div>
+          <div class="M_FormField">
+            <%= form.label :password, "Пароль", class: "A_Label" %>
+            <%= form.password_field :password, required: true, autocomplete: "new-password", class: "A_Input" %>
+          </div>
+          <div class="M_FormField">
+            <%= form.label :password_confirmation, "Повтори пароль", class: "A_Label" %>
+            <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "A_Input" %>
+          </div>
+          <div class="M_FormActions">
+            <%= form.submit "Создать аккаунт", class: "A_PillButton" %>
+          </div>
+        <% end %>
+      <% end %>
+    <% when :accepted %>
+      <p class="A_Text">Это приглашение уже использовано. Если аккаунт ваш, войдите или восстановите пароль.</p>
+      <%= link_to "Войти", new_user_session_path, class: "A_TextLink" %>
+    <% when :revoked %>
+      <p class="A_Text">Приглашение отозвано. Попросите пригласившего выдать новую ссылку.</p>
+    <% when :expired %>
+      <p class="A_Text">Срок действия приглашения истёк. Попросите пригласившего выдать новую ссылку.</p>
+    <% else %>
+      <p class="A_Text">Приглашение не найдено. Проверьте ссылку из письма.</p>
+    <% end %>
+  </div>
+<% end %>

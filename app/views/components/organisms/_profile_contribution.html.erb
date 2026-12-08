@@ -1,0 +1,12 @@
+<section class="O_ProfileSection" aria-labelledby="profile-contribution-heading">
+  <h2 class="A_Heading" id="profile-contribution-heading">Мой вклад</h2>
+  <div class="W_Card">
+    <%= render "components/molecules/profile_metrics", metrics: [
+      [ "Репутация", topic_scores.values.sum ],
+      [ "Скрепки", paperclip_balance ],
+      [ "Полезные ответы", useful_answers_count ]
+    ] %>
+    <%= render "components/molecules/profile_topics", scores: topic_scores, title: "Тематическая репутация",
+               empty_message: "Баллы появятся, когда кто-нибудь отметит ваш комментарий полезным в истории с темами." %>
+  </div>
+</section>

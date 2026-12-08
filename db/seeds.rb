@@ -1,12 +1,6 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Локальные данные. Базовый набор создаётся только на пустой базе.
+# Дополнительные сценарии загружаются отдельно через bin/rails runner db/seeds/demo.rb.
+return unless Rails.env.local?
 
 @raw_text = "Молодой специалист приходит на первую работу и сталкивается с ситуациями, которые сложно оценить. Руководитель просит задержаться вечером, но переработка не оплачивается. Тестовое задание занимает несколько дней, а компания после этого не выходит на связь. На испытательном сроке обещают оформить договор позже и платят меньше, чем говорили на собеседовании. Коллеги говорят, что так принято, но трудовой кодекс считает иначе. Начальник пишет в мессенджер ночью и ждёт быстрого ответа. Обязанности растут, а зарплата остаётся прежней. Отпуск переносят, премию не выплачивают, а уволиться предлагают одним днём."
 @words = @raw_text.downcase.gsub(/[—.,«»:()]/, '').gsub(/\s+/, ' ').split(' ')
@@ -26,7 +20,7 @@
 
 @tags = {
   profession: [ "дизайн", "IT", "маркетинг", "аналитика", "продажи" ],
-  topic: [ "переработки", "собеседование", "тестовое", "зарплата", "переписки ночью", "отпуск" ],
+  topic: [ "переработки", "собеседование", "тестовое", "зарплата", "переписки ночью", "отпуск", "испытательный срок", "увольнение" ],
   stage: [ "поиск работы", "стажировка", "испытательный срок", "работа", "увольнение" ]
 }
 
@@ -79,17 +73,20 @@
 ]
 
 @articles = [
-  { title: "Переработки: когда за них обязаны платить", slug: "pererabotki", summary: "Что считается сверхурочной работой и как её оплачивают." },
-  { title: "Неоплачиваемое тестовое: законно ли это", slug: "testovoe", summary: "Где граница между тестовым заданием и бесплатной работой." },
-  { title: "Испытательный срок: ваши права", slug: "ispytatelnyy-srok", summary: "Договор, зарплата и увольнение на испытательном сроке." },
-  { title: "Увольнение по соглашению сторон", slug: "uvolnenie", summary: "Можно ли отказаться и что обязаны выплатить." },
-  { title: "Зарплата в конверте: чем это грозит сотруднику", slug: "zarplata-v-konverte", summary: "Риски серой зарплаты для работника." }
+  { title: "Переработки: когда за них обязаны платить", slug: "pererabotki", summary: "Что считается сверхурочной работой и как её оплачивают.",
+    topics: [ "переработки" ] },
+  { title: "Неоплачиваемое тестовое: законно ли это", slug: "testovoe", summary: "Где граница между тестовым заданием и бесплатной работой.",
+    topics: [ "тестовое" ] },
+  { title: "Испытательный срок: ваши права", slug: "ispytatelnyy-srok", summary: "Договор, зарплата и увольнение на испытательном сроке.",
+    topics: [ "испытательный срок", "зарплата", "увольнение" ] },
+  { title: "Увольнение по соглашению сторон", slug: "uvolnenie", summary: "Можно ли отказаться и что обязаны выплатить.",
+    topics: [ "увольнение" ] },
+  { title: "Зарплата в конверте: чем это грозит сотруднику", slug: "zarplata-v-konverte", summary: "Риски серой зарплаты для работника.",
+    topics: [ "зарплата" ] }
 ]
 
 
 def seed
-  remove_schema_file
-  reset_db
   create_users
   create_tags
   update_profiles
@@ -105,20 +102,6 @@ def seed
   create_replies
   create_subscriptions(15)
   print_summary
-end
-
-
-def remove_schema_file
-  FileUtils.rm_f('db/schema.rb')
-  puts "Schema just removed"
-end
-
-def reset_db
-  FileUtils.rm_rf(Rails.root.join("public/uploads"))
-  Rake::Task['db:drop'].invoke
-  Rake::Task['db:create'].invoke
-  Rake::Task['db:migrate'].invoke
-  ActiveRecord::Base.descendants.each(&:reset_column_information)
 end
 
 
@@ -191,6 +174,7 @@ def create_articles
       title: data[:title],
       slug: data[:slug],
       summary: data[:summary],
+      tags: Tag.topic.where(name: data.fetch(:topics)),
       body: create_paragraph
     )
     puts "Article with id #{article.id} just created"
@@ -338,4 +322,6 @@ def create_bookmarks
   puts "Bookmarks created: #{Bookmark.count}"
 end
 
-seed
+bootstrap_tables = [ User, Story, Article, Tag, Company, Subscription ]
+seed if bootstrap_tables.none?(&:exists?)
+load Rails.root.join("db/seeds/demo.rb")

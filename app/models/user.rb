@@ -4,8 +4,11 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
   has_many :stories, dependent: :destroy
+  has_many :usefulnesses, dependent: :destroy
   has_many :votes, dependent: :destroy
   has_many :comments, dependent: :destroy
+  has_many :topic_reputations, dependent: :destroy
+  has_many :paperclip_transactions, dependent: :destroy
   has_one :profile, dependent: :destroy
   has_many :bookmarks, dependent: :destroy
   has_many :reviews, dependent: :destroy

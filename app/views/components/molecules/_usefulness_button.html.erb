@@ -1,0 +1,5 @@
+<%= button_to(marked ? "Снять отметку «Полезно»" : "Полезно", path,
+              method: marked ? :delete : :post,
+              class: class_names("A_PillButton A_PillButtonCompact", "A_PillButtonOutline" => marked,
+                                 "A_PillButtonOutlineOnCard" => marked && local_assigns[:on_card]),
+              form_class: "W_InlineForm") %>

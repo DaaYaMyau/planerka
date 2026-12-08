@@ -470,6 +470,19 @@
   color: var(--White);
 }
 
+.A_PillButtonOutlineOnCard {
+  border-color: var(--Violet);
+  color: var(--Violet);
+}
+
+.A_PillButtonCompact {
+  min-height: 36rem;
+  height: auto;
+  padding: 4rem 16rem 7rem;
+  font-size: var(--FontSizeBodyRegular);
+  white-space: normal;
+}
+
 .A_Input:focus-visible,
 .A_Select:focus-visible,
 .A_Textarea:focus-visible {
@@ -509,6 +522,45 @@
 
 .A_TableCell {
   font-size: var(--FontSizeBodyRegular);
+}
+
+.A_TableNumber {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.A_ProfileTopicMeter {
+  display: block;
+  width: 100%;
+  height: 8rem;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--RadiusPill);
+  background: color-mix(in srgb, var(--Violet) 14%, var(--White));
+}
+
+.A_ProfileTopicMeter::-webkit-meter-bar {
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.A_ProfileTopicMeter::-webkit-meter-optimum-value {
+  border-radius: var(--RadiusPill);
+  background: var(--Violet);
+}
+
+.A_ProfileTopicMeter::-moz-meter-bar {
+  border-radius: var(--RadiusPill);
+  background: var(--Violet);
+}
+
+.A_StatusTagOnTable {
+  display: inline-block;
+  border: 1rem solid var(--Violet);
+  background: var(--White);
+  color: var(--Violet);
 }
 
 .A_IconButton {

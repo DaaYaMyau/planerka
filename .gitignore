@@ -36,5 +36,6 @@
 .DS_Store
 Thumbs.db
 CLAUDE.md
+AGENTS.md
 # Ignore files uploaded through CarrierWave.
 /public/uploads

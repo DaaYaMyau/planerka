@@ -1,0 +1,16 @@
+<section class="O_ProfileSection" aria-labelledby="stories-to-help-heading">
+  <h2 class="A_Heading" id="stories-to-help-heading">Где вы можете помочь</h2>
+  <div class="W_Card">
+    <% if stories.any? %>
+      <ul class="C_RowList">
+        <% stories.each do |story| %>
+          <li class="M_ProfileSuggestion"><%= link_to story.title, story, class: "A_TextLink A_TextStrong A_Text" %></li>
+        <% end %>
+      </ul>
+    <% elsif has_reputation %>
+      <p class="A_Text">Пока нет подходящих историй по вашим темам.</p>
+    <% else %>
+      <p class="A_Text">Истории появятся здесь, когда у вас будет тематическая репутация.</p>
+    <% end %>
+  </div>
+</section>

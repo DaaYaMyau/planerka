@@ -43,6 +43,22 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "просмотр считается на HTML странице, но отдельно от полезности" do
+    assert_no_difference "Usefulness.count" do
+      assert_difference -> { @article.reload.views_count }, 2 do
+        2.times { get article_url(@article) }
+      end
+    end
+
+    assert_no_difference -> { @article.reload.views_count } do
+      get articles_url
+      get article_url(@article, format: :json)
+      head article_url(@article)
+      get article_url(@article), headers: { "X-Sec-Purpose" => "prefetch" }
+      get article_url("net-takoy-stati")
+    end
+  end
+
   test "гостя не пускают создавать статьи" do
     get new_article_url
     assert_redirected_to new_user_session_url

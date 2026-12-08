@@ -6,6 +6,11 @@
                counts: { stories: @pending_stories.size, reviews: @pending_reviews.size,
                          companies: @pending_companies.size, representatives: @pending_representatives.size } %>
 
+    <%= render "components/molecules/profile_service_actions" %>
+    <%= render "components/organisms/profile_contribution", paperclip_balance: @paperclip_balance,
+               topic_scores: @topic_scores, useful_answers_count: @useful_answers_count %>
+    <%= render "components/organisms/stories_to_help", stories: @stories_to_help, has_reputation: @topic_scores.any? %>
+
     <%= render layout: "components/organisms/moderation_section",
                locals: { id: "moderation_stories", title: "Истории", count: @pending_stories.size,
                          empty: "Новых историй на проверке нет." } do %>
@@ -60,6 +65,11 @@
   <% status_colors = { "draft" => "Blue", "pending" => "Pink", "published" => "Green", "rejected" => "Orange", "approved" => "Green" } %>
   <div class="S_ProfilePage">
     <%= render "components/organisms/profile_header", user: current_user %>
+
+    <%= render "components/molecules/profile_service_actions" %>
+    <%= render "components/organisms/profile_contribution", paperclip_balance: @paperclip_balance,
+               topic_scores: @topic_scores, useful_answers_count: @useful_answers_count %>
+    <%= render "components/organisms/stories_to_help", stories: @stories_to_help, has_reputation: @topic_scores.any? %>
 
     <section class="O_ProfileSection">
       <h2 class="A_Heading">Мои истории</h2>

@@ -3,7 +3,7 @@ class Story < ApplicationRecord
   belongs_to :article, optional: true
   belongs_to :company, optional: true
   has_many :story_tags, dependent: :destroy
-  has_many :tags, through: :story_tags
+  has_many :tags, through: :story_tags, dependent: :destroy
   has_many :votes, dependent: :destroy
   has_many :comments, dependent: :destroy
   has_many :bookmarks, dependent: :destroy
@@ -40,13 +40,27 @@ class Story < ApplicationRecord
   end
 
   SORT_LABELS = { "new" => "Сначала новые", "old" => "Сначала старые", "popular" => "Популярные" }.freeze
+  USEFUL_ANSWERS_COUNT = Arel.sql("COUNT(DISTINCT CASE WHEN usefulnesses.id IS NOT NULL THEN comments.id END)")
 
   def self.sorted(sort)
     case sort
     when "old" then order(created_at: :asc)
-    when "popular" then order(votes_count: :desc, created_at: :desc)
+    when "popular" then with_useful_answers_count.order(USEFUL_ANSWERS_COUNT.desc, votes_count: :desc, created_at: :desc, id: :desc)
     else order(created_at: :desc)
     end
+  end
+
+  def self.where_user_can_help(user)
+    topic_ids = user.topic_reputations.where(score: 1..).select(:tag_id)
+    matching_story_ids = StoryTag.where(tag: Tag.topic.where(id: topic_ids)).select(:story_id)
+
+    published.where(id: matching_story_ids).where.not(user_id: user.id)
+      .with_useful_answers_count.reorder(USEFUL_ANSWERS_COUNT.asc, created_at: :desc, id: :desc)
+      .limit(3)
+  end
+
+  def self.with_useful_answers_count
+    left_joins(comments: :usefulnesses).group(:id)
   end
 
   GRADE_LABELS = { "student" => "Студент", "intern" => "Стажёр", "junior" => "Джун", "middle" => "Мидл", "senior" => "Сеньор" }.freeze

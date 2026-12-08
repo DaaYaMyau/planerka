@@ -3,6 +3,12 @@ class ProfilesController < ApplicationController
   before_action :set_profile, only: %i[ edit update ]
 
   def show
+    visible_stories = Story.accessible_by(current_ability, :show)
+    @stories_to_help = visible_stories.where_user_can_help(current_user)
+    @paperclip_balance = current_user.paperclip_transactions.sum(:amount)
+    @topic_scores = current_user.topic_reputations.where(score: 1..).includes(:tag).to_h { |record| [ record.tag.name, record.score ] }
+    @useful_answers_count = current_user.comments.joins(:usefulnesses).distinct.count(:id)
+
     if current_user.is_admin?
       @stories_count = Story.count
       @published_count = Story.published.count
@@ -16,7 +22,6 @@ class ProfilesController < ApplicationController
       @reviews = current_user.reviews.includes(:company).order(created_at: :desc)
       @representatives = current_user.company_representatives.includes(:company).order(created_at: :desc)
 
-      visible_stories = Story.accessible_by(current_ability, :show)
       @my_votes = current_user.votes.where(story: visible_stories).includes(:story).order(updated_at: :desc)
       @my_comments = current_user.comments.where(story: visible_stories).includes(:story).order(created_at: :desc)
       @bookmarked_stories = current_user.bookmarked_stories.where(id: visible_stories).order("bookmarks.created_at DESC")

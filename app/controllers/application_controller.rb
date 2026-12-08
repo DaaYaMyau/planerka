@@ -19,7 +19,7 @@ class ApplicationController < ActionController::Base
 
   def teaser_gate
     return if current_user&.is_admin?
-    return if controller_path.in?(%w[ home pages subscriptions ])
+    return if controller_path.in?(%w[ home pages subscriptions invites invite_acceptances ])
     return if devise_controller? && controller_name == "sessions"
 
     redirect_to root_path

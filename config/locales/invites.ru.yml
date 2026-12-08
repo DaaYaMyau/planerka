@@ -1,0 +1,11 @@
+ru:
+  invites:
+    statuses:
+      active: Действует
+      accepted: Принято
+      revoked: Отозвано
+      expired: Срок истёк
+  activerecord:
+    attributes:
+      invite:
+        email: Почта

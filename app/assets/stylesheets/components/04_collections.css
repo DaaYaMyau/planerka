@@ -329,6 +329,14 @@
   grid-template-columns: repeat(2, 1fr);
 }
 
+.C_CardGridThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.C_ProfileMetrics {
+  gap: 12rem;
+}
+
 .C_RowList {
   display: flex;
   flex-direction: column;
@@ -337,6 +345,11 @@
 
 .C_Table {
   width: 100%;
+}
+
+.C_TableWrap th,
+.C_TableWrap td {
+  overflow-wrap: anywhere;
 }
 
 .C_Table tbody tr:nth-child(odd) {

@@ -18,6 +18,13 @@ class Ability
     can :create, Bookmark
     can :create, Comment
     can :destroy, Comment, user_id: user.id
+    can :create, Usefulness
+    can :destroy, Usefulness, user_id: user.id
+
+    if user.can_issue_invites?
+      can [ :index, :create ], Invite
+      can :revoke, Invite, inviter_id: user.id
+    end
 
     can [ :show, :update ], Profile, user_id: user.id
 
