@@ -28,6 +28,15 @@
     <%= form.textarea :body, class: "A_Textarea" %>
   </div>
 
+  <fieldset class="M_FormField">
+    <legend class="A_Label">Темы статьи</legend>
+    <div class="C_CheckboxGroup">
+      <%= form.collection_check_boxes :tag_ids, Tag.topic.order(:name), :id, :name do |option| %>
+        <%= option.label(class: "M_CheckboxField") { option.check_box(class: "A_Checkbox") + tag.span(option.text) } %>
+      <% end %>
+    </div>
+  </fieldset>
+
   <div class="M_FormActions">
     <%= form.submit "Сохранить", class: "A_PillButton" %>
   </div>

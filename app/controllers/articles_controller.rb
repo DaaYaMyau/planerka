@@ -39,7 +39,7 @@ class ArticlesController < ApplicationController
   # PATCH/PUT /articles/1 or /articles/1.json
   def update
     respond_to do |format|
-      if @article.update(article_params)
+      if @article.update(article_update_params)
         format.html { redirect_to @article, notice: "Статья сохранена", status: :see_other }
         format.json { render :show, status: :ok, location: @article }
       else
@@ -69,6 +69,16 @@ class ArticlesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def article_params
-      params.expect(article: [ :title, :slug, :summary, :body ])
+      attributes = params.expect(article: [ :title, :slug, :summary, :body, tag_ids: [] ])
+      attributes[:tag_ids] = Tag.topic.where(id: attributes[:tag_ids]).ids if attributes.key?(:tag_ids)
+      attributes
+    end
+
+    def article_update_params
+      attributes = article_params
+      if attributes.key?(:tag_ids)
+        attributes[:tag_ids] += @article.tags.reject(&:topic?).map(&:id)
+      end
+      attributes
     end
 end

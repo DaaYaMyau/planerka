@@ -101,6 +101,41 @@ class TeaserTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_url
   end
 
+  test "приглашённый читатель попадает в медиа и сохраняет доступ после повторного входа" do
+    invitation, token = Invite.issue(inviter: users(:admin), email: "teaser-invite@example.test")
+    password = SecureRandom.hex(16)
+    story = stories(:published)
+
+    get accept_invite_path(token: token)
+    assert_response :success
+    post accept_invite_path, params: { token: token, user: { password: password, password_confirmation: password } }
+    assert_redirected_to root_path
+    follow_redirect!
+    assert_includes response.body, story.title
+    assert_not_includes response.body, "Узнать о запуске"
+    assert_select "#stories_filters[action=?]", root_path
+    assert_select ".O_HeaderNavigation a[href=?]", profile_path
+    assert_select ".O_MobileMenu a[href=?]", articles_path
+
+    get story_path(story)
+    assert_response :success
+    assert_difference "Vote.count", 1 do
+      post story_votes_path(story), params: { verdict: "normal" }
+    end
+    get profile_path
+    assert_response :success
+    get admin_stories_path
+    assert_redirected_to root_path
+
+    sign_out invitation.reload.invitee
+    get root_path
+    assert_includes response.body, "Узнать о запуске"
+    post user_session_path, params: { user: { email: invitation.email, password: password } }
+    assert_redirected_to root_path
+    follow_redirect!
+    assert_includes response.body, story.title
+  end
+
   test "админу открыт весь сайт и админка" do
     sign_in users(:admin)
 

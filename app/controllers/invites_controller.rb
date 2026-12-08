@@ -52,6 +52,6 @@ class InvitesController < ApplicationController
 
   def protect_invitation_page
     response.headers["Cache-Control"] = "no-store"
-    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Referrer-Policy"] = "strict-origin"
   end
 end

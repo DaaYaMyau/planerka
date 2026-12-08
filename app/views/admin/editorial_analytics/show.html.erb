@@ -6,6 +6,14 @@
   <section class="W_Card" aria-labelledby="editorial-topics">
     <h2 class="A_Heading" id="editorial-topics">Темы историй</h2>
     <% if @topics.any? %>
+      <nav class="M_FormActions" aria-label="Сортировка тем">
+        <%= link_to "По числу историй", admin_editorial_analytics_path,
+                    class: class_names("A_TextLink A_Text", "A_TextStrong" => !@needs_answers),
+                    aria: { current: ("page" unless @needs_answers) } %>
+        <%= link_to "Сначала мало полезных ответов", admin_editorial_analytics_path(topic_sort: "needs_answers"),
+                    class: class_names("A_TextLink A_Text", "A_TextStrong" => @needs_answers),
+                    aria: { current: ("page" if @needs_answers) } %>
+      </nav>
       <table class="C_Table C_TableWrap">
         <thead>
           <tr>

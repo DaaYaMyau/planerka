@@ -2,6 +2,18 @@ require "test_helper"
 
 module Admin
   class EditorialAnalyticsControllerTest < ActionDispatch::IntegrationTest
+    test "редактор может найти темы без полезных ответов" do
+      without_answers = Tag.create!(name: "Ответов пока нет", kind: :topic)
+      stories(:anonymous).tags << without_answers
+      users(:anna).usefulnesses.create!(usefulable: comments(:boris_on_published))
+      sign_in users(:admin)
+
+      get admin_editorial_analytics_url(topic_sort: "needs_answers")
+      assert_select "section[aria-labelledby='editorial-topics'] tbody tr", count: 2 do |rows|
+        assert_equal [ without_answers.name, tags(:salary).name ], rows.map { |row| row.at_css("th").text }
+      end
+    end
+
     test "редакционная сводка доступна только администратору" do
       get admin_editorial_analytics_url
       assert_redirected_to new_user_session_url

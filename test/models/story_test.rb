@@ -1,6 +1,17 @@
 require "test_helper"
 
 class StoryTest < ActiveSupport::TestCase
+  test "похожие истории уважают область доступных записей" do
+    source = stories(:published)
+    other = stories(:anonymous)
+    other.tags << tags(:salary)
+    ability = Ability.new(nil)
+    ability.cannot :show, Story, id: other.id
+
+    assert_equal [ other ], Story.related_to(source).to_a
+    assert_empty Story.accessible_by(ability, :show).related_to(source)
+  end
+
   test "vote_stats считает проценты" do
     story = stories(:published)
     story.votes.create!(user: users(:anna), verdict: "normal")

@@ -3,6 +3,41 @@ require "test_helper"
 class InvitationsWorkflowTest < ActionDispatch::IntegrationTest
   include ActionMailer::TestHelper
 
+  test "формы выдачи и принятия работают с включённой проверкой CSRF" do
+    controllers = [ InvitesController, InviteAcceptancesController ]
+    protection_settings = controllers.to_h { |controller| [ controller, controller.allow_forgery_protection ] }
+    controllers.each { |controller| controller.allow_forgery_protection = true }
+    https!
+    headers = { "Origin" => "https://www.example.com" }
+    admin = users(:admin)
+    email = "invite-with-csrf@example.test"
+    password = SecureRandom.hex(16)
+
+    sign_in admin
+    get invites_path
+    assert_equal "strict-origin", response.headers["Referrer-Policy"]
+    assert_equal "no-store", response.headers["Cache-Control"]
+    assert_select "form[action=?] input[name=authenticity_token]", invites_path do |fields|
+      post invites_path, params: { authenticity_token: fields.first["value"], invite: { email: email } }, headers: headers
+    end
+    assert_response :created
+    invitation_path = URI.parse(css_select("input#invitation_url").first["value"]).request_uri
+    sign_out admin
+
+    get invitation_path
+    assert_equal "strict-origin", response.headers["Referrer-Policy"]
+    assert_equal "no-store", response.headers["Cache-Control"]
+    authenticity_token = css_select("form[action='/accept-invite'] input[name=authenticity_token]").first["value"]
+    token = css_select("form[action='/accept-invite'] input[name=token]").first["value"]
+    post accept_invite_path, params: {
+      authenticity_token: authenticity_token, token: token, user: { password: password, password_confirmation: password }
+    }, headers: headers
+    assert_redirected_to root_path
+    assert_equal :accepted, Invite.find_by!(email: email).status
+  ensure
+    protection_settings&.each { |controller, setting| controller.allow_forgery_protection = setting }
+  end
+
   test "администратор приглашает по почте, гость регистрируется и голосует, ссылку повторить нельзя" do
     admin = users(:admin)
     email = "invite-recipient@example.test"
@@ -44,7 +79,7 @@ class InvitationsWorkflowTest < ActionDispatch::IntegrationTest
         is_admin: "1", can_issue_invites: "1"
       } }
     end
-    assert_redirected_to profile_path
+    assert_redirected_to root_path
     account = invite.reload.invitee
     assert_equal :accepted, invite.status
     assert_equal email, account.email

@@ -1,7 +1,8 @@
 module Admin
   class EditorialAnalyticsController < BaseController
     def show
-      @topics = EditorialAnalytics.topics
+      @needs_answers = params[:topic_sort] == "needs_answers"
+      @topics = EditorialAnalytics.topics(needs_answers: @needs_answers)
       @articles = EditorialAnalytics.articles
     end
   end

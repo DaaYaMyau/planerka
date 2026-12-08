@@ -91,6 +91,27 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Переработки и закон", @article.reload.title
   end
 
+  test "админ управляет темами статьи через форму" do
+    sign_in users(:admin)
+    topic = tags(:salary)
+    profession = tags(:design)
+    get new_article_url
+    assert_select "input[name='article[tag_ids][]'][value=?]", topic.id.to_s
+    assert_select "input[name='article[tag_ids][]'][value=?]", profession.id.to_s, count: 0
+
+    post articles_url, params: { article: { title: "Новая", slug: "tema-dlya-stati", tag_ids: [ "", topic.id, profession.id ] } }
+    created = Article.find_by!(slug: "tema-dlya-stati")
+    assert_equal [ topic ], created.tags.to_a
+
+    created.tags << profession
+    get edit_article_url(created)
+    assert_select "input[name='article[tag_ids][]'][value=?][checked]", topic.id.to_s
+    patch article_url(created), params: { article: { tag_ids: [ "" ] } }
+
+    assert_redirected_to article_url(created)
+    assert_equal [ profession ], created.reload.tags.to_a
+  end
+
   test "админ удаляет статью" do
     sign_in users(:admin)
 

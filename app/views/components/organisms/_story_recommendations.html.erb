@@ -1,0 +1,11 @@
+<% stories = Story.accessible_by(current_ability, :show).related_to(story).to_a %>
+<% if stories.any? %>
+  <section class="W_Card" aria-labelledby="story-recommendations-heading">
+    <h2 class="A_Heading" id="story-recommendations-heading">Похожие ситуации</h2>
+    <ul class="C_RowList">
+      <% stories.each do |related_story| %>
+        <li class="M_ListRow"><%= link_to related_story.title, related_story, class: "A_TextLink A_Text" %></li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

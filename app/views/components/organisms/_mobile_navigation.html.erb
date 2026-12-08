@@ -1,5 +1,5 @@
 <% teaser = Rails.configuration.x.teaser %>
-<% open = !teaser || current_user&.is_admin? %>
+<% open = media_service_available? %>
 <% links = { "о проекте" => about_path } %>
 <% if user_signed_in? %>
   <% links.merge!("разобраться" => (articles_path if open), "отзывы" => (companies_path if open),

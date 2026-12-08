@@ -22,6 +22,9 @@
     <%= render "comments/form", story: @story, comment: @comment %>
   </section>
 
+  <% if @story.published? %>
+    <%= render "components/organisms/story_recommendations", story: @story %>
+  <% end %>
   <%= render "components/organisms/article_recommendations", story: @story %>
 
   <%= link_to "← На главную", root_path, class: "A_TextLink A_Text" %>

@@ -1,4 +1,4 @@
-<% open = !Rails.configuration.x.teaser || current_user&.is_admin? %>
+<% open = media_service_available? %>
 <% links = {
   "главная" => root_path,
   "о проекте" => about_path,

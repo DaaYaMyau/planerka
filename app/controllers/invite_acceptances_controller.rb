@@ -11,7 +11,7 @@ class InviteAcceptancesController < ApplicationController
     @user = User.new(params.expect(user: [ :password, :password_confirmation ]))
     if @invite.accept(@user)
       sign_in(:user, @user)
-      redirect_to profile_path, notice: "Аккаунт создан. Добро пожаловать на Планёрку!", status: :see_other
+      redirect_to root_path, notice: "Аккаунт создан. Добро пожаловать на Планёрку!", status: :see_other
     else
       @invite.reload
       render :show, status: @invite.status == :active ? :unprocessable_content : :gone
@@ -22,7 +22,7 @@ class InviteAcceptancesController < ApplicationController
 
   def load_invitation
     response.headers["Cache-Control"] = "no-store"
-    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Referrer-Policy"] = "strict-origin"
     @token = params[:token]
     @invite = Invite.find_by_token(@token)
     return if @invite&.status == :active

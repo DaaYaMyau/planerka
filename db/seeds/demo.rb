@@ -34,6 +34,14 @@ module DemoSeeds
       story(designer, "Испытательный срок прошёл, а обратной связи не было",
             "Хочу заранее подготовиться к разговору о результате испытательного срока.",
             [ salary ], before_existing_cards - 4.days, status: :pending)
+      related = story(editor, "Как договориться об оплате работы по вечерам?",
+                      "После месяца вечерних задач я собрала примеры и предложила обсудить оплату или перенос сроков.",
+                      [ overtime, salary ], before_existing_cards - 5.days, linked_article: article)
+      related.votes.find_or_create_by!(user: designer) { |vote| vote.verdict = :disputed }
+      isolated_topic = Tag.topic.find_or_create_by!(name: "рабочие поездки")
+      story(designer, "Кто согласовывает расходы на первую командировку?",
+            "Впервые отправляют в другой город. Хочу заранее понять, с кем согласовать поездку и расходы.",
+            [ isolated_topic ], before_existing_cards - 6.days)
 
       answer = first.comments.find_or_create_by!(user: analyst, body: "Я неделю записывал задачи и время. На встрече показал три примера и предложил переносить несрочные задачи на утро.")
       [ editor, designer ].each { |reader| answer.usefulnesses.find_or_create_by!(user: reader) }
@@ -61,9 +69,9 @@ module DemoSeeds
     end
   end
 
-  def self.story(author, title, body, topics, date, anonymous: false, status: :published)
+  def self.story(author, title, body, topics, date, anonymous: false, status: :published, linked_article: nil)
     author.stories.find_or_create_by!(title: title) do |record|
-      record.assign_attributes(body: body, tags: topics, created_at: date, anonymous: anonymous, status: status)
+      record.assign_attributes(body: body, tags: topics, created_at: date, anonymous: anonymous, status: status, article: linked_article)
     end
   end
 

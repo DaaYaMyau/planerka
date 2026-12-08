@@ -59,6 +59,16 @@ class Story < ApplicationRecord
       .limit(3)
   end
 
+  def self.related_to(story)
+    topic_ids = story.tags.topic.select(:id)
+    # Пробный порядок: общие темы, полезные ответы, свежесть.
+    published.where.not(id: story.id)
+      .joins(:story_tags).where(story_tags: { tag_id: topic_ids })
+      .with_useful_answers_count
+      .reorder(Arel.sql("COUNT(DISTINCT story_tags.tag_id) DESC"), USEFUL_ANSWERS_COUNT.desc, created_at: :desc, id: :desc)
+      .limit(3)
+  end
+
   def self.with_useful_answers_count
     left_joins(comments: :usefulnesses).group(:id)
   end

@@ -39,6 +39,36 @@ class StoriesControllerTest < ActionDispatch::IntegrationTest
 
     get story_url(@published)
     assert_select "#article-recommendations-heading", count: 0
+    assert_select "#story-recommendations-heading", count: 0
+  end
+
+  test "похожие ситуации ранжируются по темам, полезным ответам и свежести" do
+    salary = tags(:salary)
+    overtime = Tag.create!(name: "переработки", kind: :topic)
+    @published.tags << overtime
+    owner = users(:boris)
+    make_story = ->(title, topics, days) {
+      owner.stories.create!(title: title, body: "Рабочая ситуация", status: :published, tags: topics, created_at: days.days.ago)
+    }
+    most_topics = make_story.call("Две общие темы", [ salary, overtime ], 5)
+    useful = make_story.call("Полезный ответ", [ salary ], 4)
+    useful.update!(anonymous: true)
+    fresh = make_story.call("Свежая история", [ salary ], 1)
+    make_story.call("Более старая история", [ overtime ], 2)
+    make_story.call("Только общая профессия", [ tags(:design) ], 0)
+    @pending.tags = [ salary, overtime ]
+    answer = useful.comments.create!(body: "Рабочий совет", user: owner)
+    users(:anna).usefulnesses.create!(usefulable: answer)
+
+    sign_in users(:anna)
+    get story_url(@published)
+
+    assert_select "section[aria-labelledby='story-recommendations-heading'] a", count: 3 do |links|
+      assert_equal [ most_topics, useful, fresh ].map { |story| story_path(story) }, links.map { |link| link["href"] }
+      assert_equal [ most_topics, useful, fresh ].map(&:title), links.map(&:text)
+    end
+    get story_url(@pending)
+    assert_select "#story-recommendations-heading", count: 0
   end
 
   test "на странице истории заголовок — h1, порядок «автор · грейд · дата», без висящего «|»" do
