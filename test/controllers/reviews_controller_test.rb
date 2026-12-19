@@ -113,6 +113,6 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest
 
   test "в меню есть пункт «Отзывы»" do
     get root_url
-    assert_includes response.body, ">Отзывы</a>"
+    assert_select ".O_HeaderNavigation a[href=?]", companies_path, text: /Отзывы/i
   end
 end

@@ -1,6 +1,17 @@
 require "test_helper"
 
 class StoryTest < ActiveSupport::TestCase
+  test "похожие истории уважают область доступных записей" do
+    source = stories(:published)
+    other = stories(:anonymous)
+    other.tags << tags(:salary)
+    ability = Ability.new(nil)
+    ability.cannot :show, Story, id: other.id
+
+    assert_equal [ other ], Story.related_to(source).to_a
+    assert_empty Story.accessible_by(ability, :show).related_to(source)
+  end
+
   test "vote_stats считает проценты" do
     story = stories(:published)
     story.votes.create!(user: users(:anna), verdict: "normal")
@@ -51,6 +62,25 @@ class StoryFiltersTest < ActiveSupport::TestCase
 
     vote.destroy
     assert_equal 0, story.reload.votes_count
+  end
+
+  test "в популярных сначала полезные ответы, несколько отметок ответа считаются один раз" do
+    story = stories(:anonymous)
+    story.update!(created_at: 2.days.ago)
+    other_story = stories(:published)
+    other_story.update!(created_at: 1.day.ago)
+    story.votes.create!(user: users(:anna), verdict: :normal)
+    story.votes.create!(user: users(:vera), verdict: :normal)
+    comment = comments(:boris_on_published)
+    [ users(:anna), users(:vera) ].each { |user| user.usefulnesses.create!(usefulable: comment) }
+
+    assert_equal [ other_story, story ], Story.published.sorted("popular").to_a
+
+    answer = story.comments.create!(body: "Полезный ответ", user: users(:vera))
+    users(:anna).usefulnesses.create!(usefulable: answer)
+
+    assert_equal [ story, other_story ], Story.published.sorted("popular").to_a
+    assert_equal [ other_story, story ], Story.published.sorted("new").to_a
   end
 
   test "пустые и неверные значения фильтров ничего не ломают" do

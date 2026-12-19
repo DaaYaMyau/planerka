@@ -1,0 +1,36 @@
+<% missing = pack[:price] - balance %>
+<article class="M_MerchCard M_MerchPack">
+  <div class="M_MerchPackMedia">
+    <span class="Q_MerchPackIcon<%= " Q_MerchPackIconOutlined" if pack[:color] == "green" %>">
+      <%= image_tag "merch/icon_#{pack[:color]}.svg", alt: "", class: "A_MerchAsset" %>
+    </span>
+    <div class="Q_MerchPackPhoto Q_MerchPackPhoto<%= pack[:color].camelize %>">
+      <%= image_tag "merch/pack_#{pack[:color]}.png", alt: "", width: 1672, height: 941 %>
+    </div>
+  </div>
+  <div class="M_MerchPackCaption">
+    <div class="M_MerchPackName">
+      <h3 class="A_MerchTitle"><%= pack[:title] %></h3>
+      <%= render "components/molecules/merch_pack_tag", pack: pack %>
+    </div>
+    <div class="M_MerchPackPrice">
+      <div>
+        <%= render "components/molecules/merch_amount", amount: pack[:price], modifier: "A_MerchTitle" %>
+        <p class="M_MerchStatus">
+          <% if missing.positive? %>
+            <%= image_tag "merch/clock.svg", alt: "", class: "A_MerchAsset" %>
+            Нужно ещё <%= missing %>
+            <%= image_tag "merch/paperclip_small.svg", alt: "скрепок", class: "A_MerchAsset" %>
+          <% else %>
+            <%= image_tag "merch/check.svg", alt: "", class: "A_MerchAsset" %>
+            Хватает скрепок
+          <% end %>
+        </p>
+      </div>
+      <%= link_to profile_merch_path(pack: key, anchor: "merch-pack-details"), class: "A_Button A_MerchPackButton",
+                  "aria-label": "Подробнее о наборе «#{pack[:title]}»", "aria-current": ("true" if selected) do %>
+        <%= image_tag(selected ? "merch/arrow_selected.svg" : "merch/arrow.svg", alt: "") %>
+      <% end %>
+    </div>
+  </div>
+</article>

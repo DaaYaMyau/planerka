@@ -1,0 +1,17 @@
+<h3 class="A_StoryTitle"><%= title %></h3>
+<% if scores.any? %>
+  <% maximum = scores.values.max %>
+  <ul class="C_RowList">
+    <% scores.sort_by { |name, score| [-score, name] }.each do |name, score| %>
+      <li class="M_ProfileTopic">
+        <div class="M_ListRow A_Text">
+          <span><%= name %></span>
+          <strong><%= score %></strong>
+        </div>
+        <meter class="A_ProfileTopicMeter" value="<%= score %>" max="<%= maximum %>" aria-hidden="true"></meter>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="A_Text"><%= empty_message %></p>
+<% end %>

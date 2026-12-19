@@ -22,95 +22,82 @@
 
 .Q_Decor {
   position: absolute;
-  height: auto;
   pointer-events: auto;
 }
 
 .Q_DecorFolderInterviews {
-  left: 4.53%;
-  top: 10.46%;
-  width: 358rem;
+  left: 65rem;
+  top: 104rem;
   rotate: -8.56deg;
 }
 
 .Q_DecorTagDisputed {
-  left: 25.47%;
-  top: 36.02%;
+  display: none;
   width: 110rem;
   rotate: 12.93deg;
 }
 
 .Q_DecorTagAbnormal {
-  left: 62.14%;
-  top: 39.42%;
+  display: none;
   width: 118rem;
   rotate: -7.62deg;
 }
 
 .Q_DecorCircleCheck {
-  left: 17.74%;
-  top: 8.2%;
-  width: 70rem;
+  left: 260rem;
+  top: 80rem;
   rotate: 13.93deg;
 }
 
 .Q_DecorFilterDesign {
-  left: 12.36%;
-  top: 59.5%;
+  left: 176rem;
+  top: 576rem;
   width: 181rem;
   rotate: -11.61deg;
 }
 
 .Q_DecorFolderRights {
-  left: 72.55%;
-  top: 69.89%;
+  left: 1045rem;
+  top: 677rem;
   width: 213rem;
   rotate: -10deg;
   transform-origin: 50% 41.4%;
 }
 
 .Q_DecorFolderWork {
-  left: 81%;
-  top: 59.77%;
+  left: 1166rem;
+  top: 579rem;
   width: 213rem;
   rotate: 10.06deg;
   transform-origin: 50% 41.4%;
 }
 
 .Q_DecorCircleCross {
-  left: 90.8%;
-  top: 57.08%;
-  width: 70rem;
+  left: 1307rem;
+  top: 552rem;
   rotate: 10.01deg;
 }
 
 .Q_DecorFolderFirstJob {
-  left: 4.4%;
-  top: 63.91%;
+  left: 63rem;
+  top: 616rem;
   width: 213rem;
   rotate: 8.85deg;
   transform-origin: 50% 41.4%;
 }
 
 .Q_DecorFilterIntern {
-  left: 79.59%;
-  top: 26.86%;
+  left: 1146rem;
+  top: 259rem;
   width: 184rem;
   rotate: -15.99deg;
 }
 
 .Q_DecorFilterHybrid {
-  left: 82.85%;
-  top: 19.19%;
+  left: 1193rem;
+  top: 186rem;
   width: 193rem;
   rotate: 14.32deg;
-}
-
-.Q_DecorCircleQuestion {
-  left: 56.57%;
-  top: 64.63%;
-  width: 70rem;
-  rotate: -16.84deg;
 }
 
 .Q_FolderBack {
@@ -214,10 +201,13 @@
     transform-origin: 50% 50%;
   }
 
+  .Q_DecorFilterIntern,
+  .Q_DecorFilterHybrid {
+    display: flex;
+  }
+
   .Q_DecorTagDisputed,
   .Q_DecorTagAbnormal,
-  .Q_DecorFilterIntern,
-  .Q_DecorFilterHybrid,
   .Q_DecorFolderRights,
   .Q_DecorFolderWork {
     display: block;
@@ -245,14 +235,14 @@
     width: 138rem;
   }
 
-  .Q_DecorFolderRights {
+  .C_SplashDecor .Q_DecorFolderRights {
     left: 34rem;
     top: 536rem;
     width: 160rem;
     transform-origin: 50% 50%;
   }
 
-  .Q_DecorFolderWork {
+  .C_SplashDecor .Q_DecorFolderWork {
     left: 111rem;
     top: 585rem;
     width: 160rem;
@@ -264,4 +254,59 @@
   .Q_PhotoBackground {
     width: 100%;
   }
+}
+
+.Q_MerchPackPhoto {
+  position: absolute;
+  top: 10rem;
+  left: 70rem;
+  width: 196rem;
+  height: 190rem;
+  overflow: hidden;
+}
+
+.Q_MerchPackPhoto img {
+  position: absolute;
+  left: var(--PhotoX);
+  top: var(--PhotoY);
+  width: var(--PhotoWidth);
+  height: auto;
+  max-width: none;
+}
+
+.Q_MerchPackPhotoPink {
+  --PhotoX: -29.92%;
+  --PhotoY: -47.7%;
+  --PhotoWidth: 276.36%;
+}
+
+.Q_MerchPackPhotoYellow {
+  --PhotoX: -32.55%;
+  --PhotoY: -48.36%;
+  --PhotoWidth: 281.96%;
+}
+
+.Q_MerchPackPhotoGreen {
+  --PhotoX: -29.38%;
+  --PhotoY: -47.13%;
+  --PhotoWidth: 275.99%;
+}
+
+.Q_MerchPackPhotoBlue {
+  --PhotoX: -29.06%;
+  --PhotoY: -48.3%;
+  --PhotoWidth: 285.81%;
+}
+
+.Q_MerchPackIcon {
+  display: grid;
+  place-items: center;
+  width: 35rem;
+  height: 35rem;
+}
+
+.Q_MerchPackIconOutlined {
+  box-sizing: border-box;
+  border: 1.5rem solid currentColor;
+  border-radius: var(--RadiusRound);
 }

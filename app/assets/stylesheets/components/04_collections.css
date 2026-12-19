@@ -15,6 +15,18 @@
   pointer-events: none;
 }
 
+.C_SplashDecor > .Q_Decor {
+  position: absolute;
+}
+
+.C_SplashDecor .M_CategoryFolderSmall .M_FolderContent {
+  bottom: -16rem;
+}
+
+.C_SplashDecor .M_CategoryFolderLarge .M_FolderContent {
+  bottom: 5rem;
+}
+
 .C_Tags {
   display: flex;
   gap: 10rem;
@@ -84,74 +96,74 @@
 }
 
 .C_MissionTags > :nth-child(1) {
-  left: 500.85rem;
-  top: -22.22rem;
+  left: 500.32rem;
+  top: -31.92rem;
   rotate: -11.53deg;
 }
 
 .C_MissionTags > :nth-child(2) {
-  left: -7.34rem;
-  top: -54.4rem;
+  left: -39.34rem;
+  top: -64.4rem;
   rotate: 9.32deg;
 }
 
 .C_MissionTags > :nth-child(3) {
-  left: 461.06rem;
+  left: 449.06rem;
   top: 288.12rem;
   rotate: 9.14deg;
 }
 
 .C_MissionTags > :nth-child(4) {
-  left: 610.18rem;
+  left: 598.18rem;
   top: 76.18rem;
   rotate: -13.46deg;
 }
 
 .C_MissionTags > :nth-child(5) {
-  left: -71.02rem;
+  left: -93.02rem;
   top: 180.98rem;
   rotate: -10.89deg;
 }
 
 .C_CommunicationTags > :nth-child(1) {
-  left: -65.86rem;
-  top: 200.75rem;
+  left: -93.88rem;
+  top: 198.03rem;
   rotate: -8.22deg;
 }
 
 .C_CommunicationTags > :nth-child(2) {
-  left: -96.33rem;
-  top: 44.07rem;
+  left: -125.34rem;
+  top: 41.17rem;
   rotate: 5.82deg;
 }
 
 .C_CommunicationTags > :nth-child(3) {
-  left: 742.58rem;
-  top: 208.4rem;
+  left: 744.07rem;
+  top: 205.56rem;
   rotate: 6.38deg;
 }
 
 .C_CommunicationTags > :nth-child(4) {
-  left: 658.13rem;
-  top: 278.08rem;
+  left: 659.12rem;
+  top: 275.15rem;
   rotate: -4.16deg;
 }
 
 .C_CommunicationTags > :nth-child(5) {
-  left: -169.9rem;
-  top: 114.6rem;
+  left: -199.89rem;
+  top: 111.61rem;
   rotate: -10.12deg;
 }
 
 .C_CommunicationTags > :nth-child(6) {
-  left: -38.3rem;
-  top: 267.7rem;
+  left: -68.3rem;
+  top: 264.7rem;
   rotate: 13.5deg;
 }
 
 .C_CommunicationTags > :nth-child(7) {
   left: 708.13rem;
-  top: 69.63rem;
+  top: 66.63rem;
   rotate: -14.45deg;
 }
 
@@ -329,6 +341,14 @@
   grid-template-columns: repeat(2, 1fr);
 }
 
+.C_CardGridThree {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.C_ProfileMetrics {
+  gap: 12rem;
+}
+
 .C_RowList {
   display: flex;
   flex-direction: column;
@@ -337,6 +357,11 @@
 
 .C_Table {
   width: 100%;
+}
+
+.C_TableWrap th,
+.C_TableWrap td {
+  overflow-wrap: anywhere;
 }
 
 .C_Table tbody tr:nth-child(odd) {
@@ -358,35 +383,32 @@
 
 .C_NotFoundDecor > :nth-child(1) {
   left: 796.3rem;
-  top: 321rem;
+  top: 361rem;
   rotate: 6.23deg;
 }
 
 .C_NotFoundDecor > :nth-child(2) {
-  left: 890rem;
-  top: 126rem;
-  scale: 1.4;
+  left: 893.8rem;
+  top: 192.4rem;
+  rotate: -8.23deg;
 }
 
 .C_NotFoundDecor > :nth-child(3) {
-  left: 1300.7rem;
-  top: 273.7rem;
-  rotate: 21.78deg;
-  scale: 1.5415;
+  left: 1262.8rem;
+  top: 291.2rem;
+  rotate: 18.23deg;
 }
 
 .C_NotFoundDecor > :nth-child(4) {
-  left: 131.5rem;
-  top: 288.5rem;
-  rotate: -9.9deg;
-  scale: 1.3463;
+  left: 140.2rem;
+  top: 317.2rem;
+  rotate: -13.46deg;
 }
 
 .C_NotFoundDecor > :nth-child(5) {
-  left: 220.7rem;
-  top: 673.7rem;
-  rotate: -8.78deg;
-  scale: 1.1942;
+  left: 228.1rem;
+  top: 672.1rem;
+  rotate: -7.18deg;
 }
 
 @media (max-width: 767px) {
@@ -564,4 +586,136 @@
     top: 130rem;
     scale: 0.8;
   }
+}
+
+.C_MerchTabs {
+  position: absolute;
+  left: 125rem;
+  bottom: 0;
+  display: flex;
+  align-items: flex-start;
+  height: 36rem;
+  overflow: hidden;
+}
+
+.C_MerchTabs > .M_NavigationTab:not(:last-child) {
+  margin-right: -26rem;
+}
+
+.C_MerchTabs .A_TabText {
+  top: 5rem;
+  line-height: 1.4;
+}
+
+.C_MerchCatalog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 358rem;
+  align-items: start;
+  gap: 20rem;
+}
+
+.C_MerchPacks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20rem;
+}
+
+.C_MerchPackItems,
+.C_MerchPackTotals {
+  display: grid;
+  gap: 10rem;
+}
+
+.C_MerchPackItems li,
+.C_MerchPackTotals div {
+  display: flex;
+  align-items: center;
+  gap: 10rem;
+}
+
+.C_MerchPackTotals div {
+  justify-content: space-between;
+}
+
+.C_MerchWeek {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: 10rem 10rem 20rem;
+}
+
+.C_MerchWeek li {
+  display: grid;
+  justify-items: center;
+  gap: 10rem;
+}
+
+.C_MerchPaperclips {
+  display: grid;
+  grid-template-columns: 358rem minmax(0, 1fr);
+  align-items: start;
+  gap: 20rem;
+}
+
+.C_MerchJournal {
+  display: grid;
+  gap: 20rem;
+}
+
+@media (max-width: 1023px) {
+  .C_MerchTabs {
+    position: relative;
+    left: auto;
+    margin: 0 24rem;
+  }
+
+  .C_MerchCatalog,
+  .C_MerchPaperclips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .C_MerchTabs {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr 1.2fr;
+    height: 33rem;
+    margin: 0 20rem;
+  }
+
+  .C_MerchTabs > .M_NavigationTab:not(:last-child) {
+    margin-right: -6rem;
+  }
+
+  .C_MerchTabs .Q_TabBackground {
+    width: 100%;
+    height: 64rem;
+  }
+
+  .C_MerchTabs .A_TabText {
+    font-size: var(--FontSizeUISmall);
+  }
+
+  .C_MerchPacks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .C_MerchWeek {
+    padding-inline: 0;
+  }
+}
+
+.O_StoriesFeed .C_StoryList {
+  gap: 30rem;
+  max-width: 100%;
+}
+
+.C_FeedDiscussion,
+.C_FeedReplies {
+  display: flex;
+  flex-direction: column;
+  gap: 15rem;
+}
+
+.C_FeedReplies:empty {
+  display: none;
 }

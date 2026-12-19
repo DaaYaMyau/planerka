@@ -1,5 +1,6 @@
+<% content_for :editorial_design, "true" %>
 <% content_for :blue_footer, "true" %>
-<section class="O_StoriesFeed" id="stories" data-controller="load-more">
+<section class="O_StoriesFeed" id="stories" <% if stories.any? %>data-controller="load-more"<% end %>>
   <%= render "components/molecules/section_header", title: "Истории", image: "feed/tab_stories.svg" %>
   <div class="W_Section W_SectionViolet">
     <%= render "components/organisms/stories_filters", filtered: filtered %>
@@ -16,7 +17,7 @@
     <% else %>
       <div class="C_StoryList" data-load-more-target="list">
         <% stories.each do |story| %>
-          <%= render "components/organisms/story_card", story: story %>
+          <%= render "components/organisms/feed_card", story: story %>
         <% end %>
       </div>
 

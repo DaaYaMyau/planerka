@@ -1,4 +1,4 @@
-<section class="O_ProfileSection" id="<%= id %>" data-controller="collapse">
+<section class="O_ProfileSection" id="<%= id %>" <% if count.positive? %>data-controller="collapse" data-collapse-limit-value="4"<% end %>>
   <h2 class="A_Heading"><%= title %></h2>
   <% if count.zero? %>
     <p class="A_Text"><%= empty %></p>
@@ -8,7 +8,7 @@
     </div>
     <button type="button" class="M_LoadMoreButton" data-collapse-target="button" data-action="collapse#toggle" hidden>
       <span class="A_Text" data-collapse-target="label"></span>
-      <%= image_tag "feed/arrow_button.svg", alt: "", class: "A_ButtonIcon" %>
+      <%= image_tag "moderation/more.svg", alt: "", class: "A_ButtonIcon" %>
     </button>
   <% end %>
 </section>

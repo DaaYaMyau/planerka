@@ -1,8 +1,22 @@
 <div class="C_SplashDecor" aria-hidden="true">
-  <% %w[
-    folder_interviews tag_disputed tag_abnormal circle_check filter_design folder_rights
-    folder_work circle_cross folder_first_job filter_intern filter_hybrid circle_question
-  ].each do |name| %>
-    <%= render "components/quarks/decor", name: name %>
-  <% end %>
+  <%= render "components/molecules/category_folder", size: "large", color: "orange", title: "Собеседования",
+             more: true, image: "splash/folder_large_orange.svg", modifier: "Q_Decor Q_DecorFolderInterviews" %>
+  <%= render "components/molecules/tag", icon: "splash/tag_check.svg",
+             modifier: "M_TagIcon M_TagViolet Q_Decor Q_DecorCircleCheck" %>
+  <%= render "components/molecules/tag", text: "дизайн", icon: "splash/tag_design.svg",
+             modifier: "M_TagFilter M_TagPink Q_Decor Q_DecorFilterDesign" %>
+  <%= render "components/molecules/category_folder", size: "small", color: "orange", title: "Права",
+             modifier: "Q_Decor Q_DecorFolderRights" %>
+  <%= render "components/molecules/category_folder", size: "small", color: "green", title: "Работа",
+             image: "splash/folder_small_green.svg", modifier: "Q_Decor Q_DecorFolderWork" %>
+  <%= render "components/molecules/tag", icon: "brand/tag_cross.svg",
+             modifier: "M_TagIcon M_TagViolet Q_Decor Q_DecorCircleCross" %>
+  <%= render "components/molecules/category_folder", size: "small", color: "yellow", title: "Первый опыт",
+             image: "splash/folder_small_yellow.svg", modifier: "Q_Decor Q_DecorFolderFirstJob" %>
+  <%= render "components/molecules/tag", text: "стажёр", icon: "splash/tag_intern.svg",
+             modifier: "M_TagFilter M_TagYellow Q_Decor Q_DecorFilterIntern" %>
+  <%= render "components/molecules/tag", text: "гибрид", icon: "splash/tag_hybrid.svg",
+             modifier: "M_TagFilter M_TagSkyBlue Q_Decor Q_DecorFilterHybrid" %>
+  <%= render "components/quarks/decor", name: "tag_disputed" %>
+  <%= render "components/quarks/decor", name: "tag_abnormal" %>
 </div>

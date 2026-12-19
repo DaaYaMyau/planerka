@@ -10,7 +10,15 @@ class CommentsController < ApplicationController
     @comment.user = current_user
     authorize! :create, @comment
 
-    if @comment.save
+    saved = @comment.save
+    if turbo_frame_request_id == helpers.dom_id(@story, :discussion)
+      @story = Story.preload(comments: [ :usefulnesses, { user: :profile } ]).find(@story.id)
+      return render partial: "components/organisms/feed_discussion",
+                    locals: { story: @story, newest: saved, draft: (@comment unless saved) },
+                    status: saved ? :ok : :unprocessable_content
+    end
+
+    if saved
       redirect_to story_path(@story, anchor: "comments"), notice: "Комментарий добавлен"
     else
       @comments = @story.comments.includes(user: :profile).order(:created_at, :id)

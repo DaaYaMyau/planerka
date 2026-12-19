@@ -1,0 +1,33 @@
+<% content_for :title, @person.nickname %>
+
+<%= render layout: "components/superorganisms/content_page", locals: { medium: true } do %>
+  <article class="W_Card" aria-labelledby="public-profile-heading">
+    <header class="M_PublicProfileHeader">
+      <% if @person.avatar.present? %>
+        <%= image_tag @person.avatar.url, alt: "", class: "A_UserAvatar" %>
+      <% else %>
+        <%= image_tag "moderation/user_avatar.svg", alt: "", class: "A_UserAvatar" %>
+      <% end %>
+      <div>
+        <h1 class="A_Heading" id="public-profile-heading"><%= @person.nickname %></h1>
+        <% if @person.profession %>
+          <p class="A_Text"><%= @person.profession.name %></p>
+        <% end %>
+      </div>
+    </header>
+
+    <% if @person.bio.present? %>
+      <%= simple_format @person.bio, class: "A_Text" %>
+    <% end %>
+
+    <%= render "components/molecules/profile_metrics", metrics: [
+      [ "Репутация", @topic_scores.values.sum ],
+      [ "Полезные ответы", @useful_answers_count ],
+      [ "Темы с репутацией", @topic_scores.size ]
+    ] %>
+    <%= render "components/molecules/profile_topics", scores: @topic_scores, title: "В каких темах помогает",
+               empty_message: "За комментарии в опубликованных историях пока нет тематических баллов." %>
+  </article>
+
+  <%= link_to "К историям", stories_path, class: "A_TextLink A_Text" %>
+<% end %>

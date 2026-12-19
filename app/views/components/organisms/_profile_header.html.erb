@@ -6,7 +6,7 @@
       <% if avatar.present? %>
         <%= image_tag avatar.url, alt: "", class: "A_UserAvatar" %>
       <% else %>
-        <%= image_tag "moderation/user_avatar.svg", alt: "", class: "A_UserAvatar" %>
+        <%= image_tag (local_assigns[:counts] ? "moderation/admin_avatar.svg" : "moderation/user_avatar.svg"), alt: "", class: "A_UserAvatar" %>
       <% end %>
       <div class="M_UserDetails">
         <p class="A_CardTitle"><%= user.display_name %></p>

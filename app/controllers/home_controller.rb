@@ -1,6 +1,6 @@
 class HomeController < ApplicationController
   def index
-    return render :splash if Rails.configuration.x.teaser && !current_user&.is_admin?
+    return render :splash unless media_service_available?
 
     @filtered = Story::FILTERS.any? { |filter| params[filter].present? }
     @stories = Story.filtered(params)

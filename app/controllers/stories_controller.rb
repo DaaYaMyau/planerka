@@ -39,11 +39,11 @@ class StoriesController < ApplicationController
 
   # PATCH/PUT /stories/1 or /stories/1.json
   def update
-    @story.assign_attributes(story_params)
-    @story.status = "pending" unless current_user.is_admin?
+    attributes = story_params
+    attributes[:status] = "pending" unless current_user.is_admin?
 
     respond_to do |format|
-      if @story.save
+      if @story.update(attributes)
         format.html { redirect_to @story, notice: story_saved_notice, status: :see_other }
         format.json { render :show, status: :ok, location: @story }
       else

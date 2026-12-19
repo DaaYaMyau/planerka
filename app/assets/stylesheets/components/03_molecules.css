@@ -85,12 +85,27 @@
   font-weight: var(--FontWeightBold);
 }
 
+.S_EditorialDesign .O_HeaderNavigation .A_TabText {
+  top: 4.5rem;
+  line-height: 1.4;
+}
+
+.S_EditorialDesign .M_NavigationTabLight .A_TabText {
+  color: var(--Charcoal);
+}
+
+.S_AboutPage .M_NavigationTabLarge .A_TabText {
+  font-weight: var(--FontWeightSemibold);
+  line-height: normal;
+}
+
 .M_SectionHeader {
   position: relative;
   z-index: 1;
   height: 55rem;
   margin-top: -55rem;
   padding: 0 105rem;
+  overflow: hidden;
 }
 
 .M_BrandLarge {
@@ -112,6 +127,21 @@
   font-size: var(--FontSizeH4);
 }
 
+.S_EditorialDesign .M_BrandLarge .A_Logo {
+  width: 39rem;
+  height: 24rem;
+}
+
+.S_EditorialDesign .M_BrandLarge .A_BrandTitle {
+  line-height: 30rem;
+  font-weight: var(--FontWeightSemibold);
+}
+
+.S_EditorialDesign .M_BrandLarge .A_BrandCaption {
+  min-height: 58rem;
+  line-height: 1.4;
+}
+
 .M_Tag {
   box-sizing: border-box;
   display: inline-flex;
@@ -127,6 +157,18 @@
 .M_TagLarge {
   height: 50rem;
   font-size: var(--FontSizeBodyMedium);
+}
+
+.M_TagFilter {
+  gap: 10rem;
+  height: 70rem;
+  padding: 5rem 15rem 5rem 5rem;
+  font-size: var(--FontSizeBodyLarge);
+  font-weight: var(--FontWeightBold);
+}
+
+.M_Tag.M_TagFilter {
+  color: var(--Charcoal);
 }
 
 .M_TagIcon {
@@ -307,6 +349,20 @@
   background: var(--Pink);
 }
 
+.M_PrincipleCardOrange {
+  background: var(--Orange);
+}
+
+.S_EditorialDesign :is(.M_CategoryFolder, .M_PrincipleCard, .M_StepCard, .M_ModerationTabCard) {
+  color: var(--Charcoal);
+}
+
+.S_AboutPage :is(.M_StepCard, .M_ModerationTabCard) .M_Tag,
+.S_AboutPage .M_ModerationTab .A_TabText,
+.S_AboutPage .M_ModerationTab[aria-selected="true"] .A_TabText {
+  color: var(--Charcoal);
+}
+
 .M_ModerationTab {
   position: relative;
   flex-shrink: 0;
@@ -320,6 +376,8 @@
 }
 
 .M_ModerationTab .A_TabText {
+  top: 4.5rem;
+  line-height: 1.4;
   color: var(--CardColor);
 }
 
@@ -358,11 +416,13 @@
 
 .M_ModerationTabCard {
   position: relative;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 15rem;
   margin-top: -34rem;
+  min-height: 269rem;
   padding: 50rem 10rem 40rem;
   border-radius: var(--RadiusL);
   background: var(--CardColor);
@@ -371,6 +431,14 @@
 
 .M_ModerationTabCard .A_Text {
   width: 462rem;
+}
+
+.S_AboutPage .M_ModerationTabCard .A_Text {
+  width: min(426rem, 100%);
+}
+
+.M_ModerationContent {
+  width: 100%;
 }
 
 .M_ModerationTabCard .M_Tag {
@@ -433,6 +501,15 @@
   white-space: nowrap;
 }
 
+.S_EditorialDesign .O_Footer :is(.M_FooterNavigation, .M_FooterCredits) .A_TextSmall {
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .S_EditorialDesign .M_FooterNavigation .A_TextSmall {
+    white-space: nowrap;
+  }
+}
 .M_TagPink {
   background: var(--Pink);
   color: var(--White);
@@ -468,7 +545,7 @@
 }
 
 .M_HeroText > .A_Text {
-  width: 722rem;
+  width: 666rem;
 }
 
 .M_SearchField {
@@ -477,17 +554,17 @@
   gap: 5rem;
   padding: 5rem;
   border-radius: var(--RadiusPill);
-  background: var(--Violet);
+  background: var(--VividPurple);
 }
 
 .M_FilterGroup,
 .M_SortDropdown {
   display: flex;
   align-items: center;
-  gap: 5rem;
-  padding: 5rem;
+  gap: 10rem;
+  padding: 10rem;
   border-radius: var(--RadiusPill);
-  background: var(--Blue);
+  background: var(--ElectricBlue);
 }
 
 .M_FilterGroup .A_Button img {
@@ -644,7 +721,7 @@ span.M_VotingOption {
   border-radius: var(--RadiusInput);
   background: var(--White);
   font: inherit;
-  color: var(--Blue);
+  color: var(--Charcoal);
   cursor: pointer;
 }
 
@@ -775,10 +852,6 @@ button.M_Tag {
   flex-shrink: 0;
 }
 
-.M_LoadMoreButton > .A_Text {
-  padding-bottom: 7rem;
-}
-
 .M_LoadMoreButton[aria-expanded="false"] .A_ButtonIcon {
   rotate: 90deg;
 }
@@ -870,11 +943,43 @@ button.M_Tag {
   width: 1114rem;
 }
 
+.M_PublicProfileHeader {
+  display: flex;
+  align-items: center;
+  gap: 20rem;
+  overflow-wrap: anywhere;
+}
+
+.M_ProfileMetric {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8rem;
+  padding: 18rem;
+  border: 1rem solid color-mix(in srgb, var(--Violet) 35%, var(--White));
+  border-radius: var(--RadiusM);
+  overflow-wrap: anywhere;
+}
+
+.M_ProfileTopic {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+.M_ProfileSuggestion {
+  padding: 16rem;
+  border: 1rem solid color-mix(in srgb, var(--Violet) 35%, var(--White));
+  border-radius: var(--RadiusM);
+}
+
 .M_TagWide {
   justify-content: center;
   width: 184rem;
   height: 70rem;
-  font-size: 27rem;
+  padding: 0;
+  font-size: var(--FontSizeBodyLarge);
+  font-weight: var(--FontWeightBold);
 }
 
 .M_LoadMoreButtonAuto {
@@ -886,7 +991,7 @@ button.M_Tag {
 .M_ErrorText {
   position: absolute;
   left: 50%;
-  top: 512rem;
+  top: 552rem;
   translate: -50% 0;
   display: flex;
   flex-direction: column;
@@ -894,6 +999,10 @@ button.M_Tag {
   gap: 8rem;
   width: 836rem;
   text-align: center;
+}
+
+.M_ErrorText .A_PageTitle {
+  line-height: 1.22;
 }
 
 .M_MobileHeader {
@@ -1029,6 +1138,7 @@ button.M_Tag {
 
   .M_ModerationTabCard {
     margin-top: 0;
+    min-height: 0;
   }
 
   .M_TeamCard {
@@ -1147,5 +1257,583 @@ button.M_Tag {
   .M_ErrorText {
     top: 470rem;
     width: 342rem;
+  }
+}
+
+.M_MerchIntro {
+  display: grid;
+  gap: 10rem;
+}
+
+.M_MerchIntro .A_PageTitle {
+  line-height: 1.21;
+}
+
+.M_MerchIntro .A_TextSmall {
+  line-height: 1.4;
+}
+
+.M_MerchBalanceFolder {
+  height: 156rem;
+  rotate: 7.89deg;
+}
+
+.M_MerchBalanceFolder .M_FolderContent {
+  gap: 10rem;
+}
+
+.M_MerchBalanceFolder .A_CardTitle {
+  font-size: var(--FontSizeBodyMedium);
+  font-weight: var(--FontWeightRegular);
+}
+
+.M_MerchFolderTag {
+  position: absolute;
+  top: 7rem;
+  left: 319rem;
+  rotate: -12.64deg;
+}
+
+.M_MerchProfileActions {
+  justify-content: space-between;
+}
+
+.M_MerchCard {
+  box-sizing: border-box;
+  border-radius: var(--RadiusL);
+  background: var(--White);
+  color: var(--Charcoal);
+}
+
+.M_MerchPack {
+  display: grid;
+  gap: 10rem;
+  min-height: 374rem;
+  padding: 10rem 10rem 20rem;
+}
+
+.M_MerchPackMedia {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 200rem;
+  padding: 10rem;
+}
+
+.M_MerchPackCaption {
+  display: grid;
+  align-content: space-between;
+  gap: 10rem;
+  padding: 0 10rem;
+}
+
+.M_MerchPackName,
+.M_MerchPackPrice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8rem;
+}
+
+.M_MerchPackPrice {
+  align-items: end;
+}
+
+.M_MerchPackTag.M_Tag {
+  height: 40rem;
+  padding: 5rem 10rem;
+  color: var(--Charcoal);
+}
+
+.M_MerchAmount {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rem;
+}
+
+.M_MerchStatus {
+  display: flex;
+  align-items: center;
+  gap: 7rem;
+  margin-top: 6rem;
+  color: color-mix(in srgb, var(--Charcoal) 58%, var(--White));
+  line-height: 1.4;
+}
+
+.M_MerchPackDetails,
+.M_MerchBalance {
+  display: flex;
+  flex-direction: column;
+  gap: 20rem;
+  padding: 30rem 20rem 20rem;
+}
+
+.M_MerchPackDetails {
+  min-height: 528rem;
+  justify-content: space-between;
+}
+
+.M_MerchBalance {
+  min-height: 278rem;
+}
+
+.M_MerchButton.M_LoadMoreButton {
+  width: 100%;
+  border-radius: var(--RadiusPill);
+  background: var(--Blue);
+  color: var(--White);
+  font-size: var(--FontSizeBodyMedium);
+  text-decoration: none;
+}
+
+.M_MerchButton:disabled {
+  cursor: default;
+}
+
+.M_MerchButton .A_ButtonIcon {
+  border-radius: var(--RadiusRound);
+  background: var(--White);
+}
+
+.M_MerchPackDetails .M_MerchStatus {
+  margin-bottom: 10rem;
+}
+
+.M_MerchStreak {
+  display: grid;
+  gap: 10rem;
+  min-height: 264rem;
+  padding: 15rem 20rem 20rem;
+  line-height: 1.4;
+}
+
+.M_MerchStreakSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20rem;
+  line-height: 1.4;
+}
+
+.M_MerchRow.M_ModerationCard {
+  width: 100%;
+  min-height: 80rem;
+  padding: 15rem 20rem;
+  background: var(--White);
+  color: var(--Charcoal);
+  text-decoration: none;
+}
+
+.M_MerchTask.M_MerchRow {
+  min-height: 117rem;
+}
+
+.M_MerchTask .M_ModerationText {
+  gap: 5rem;
+}
+
+.M_MerchTasksHeader,
+.M_MerchProgress {
+  display: flex;
+  align-items: center;
+  gap: 12rem;
+}
+
+.M_MerchTasksHeader {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.M_MerchTask :is(.A_TextSmall, .M_MerchProgress) {
+  line-height: 1.4;
+}
+
+.M_MerchProgress progress {
+  appearance: none;
+  width: 147rem;
+  height: 8rem;
+  border: 0;
+  border-radius: var(--RadiusPill);
+  background: color-mix(in srgb, var(--Charcoal) 45%, var(--White));
+  overflow: hidden;
+}
+
+.M_MerchProgress progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.M_MerchProgress progress::-webkit-progress-value {
+  border-radius: var(--RadiusPill);
+  background: var(--Charcoal);
+}
+
+.M_MerchProgress progress::-moz-progress-bar {
+  border-radius: var(--RadiusPill);
+  background: var(--Charcoal);
+}
+
+.M_MerchJournalEntry.M_MerchRow {
+  min-height: 97rem;
+}
+
+.M_MerchJournalEmpty,
+.M_MerchRulesBody {
+  padding: 20rem;
+  line-height: 1.4;
+}
+
+.M_MerchRules summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.M_MerchRules summary::-webkit-details-marker {
+  display: none;
+}
+
+.M_MerchRules .A_MerchRulesArrow {
+  rotate: 90deg;
+}
+
+.M_MerchRules[open] .A_MerchRulesArrow {
+  rotate: -90deg;
+}
+
+.M_MerchRulesBody {
+  padding-top: 0;
+}
+
+@media (max-width: 1023px) {
+  .M_MerchIntro .A_PageTitle {
+    font-size: var(--FontSizeH1Mobile);
+  }
+
+  .M_MerchBalanceFolder.M_CategoryFolderLarge {
+    width: 358rem;
+  }
+
+  .M_MerchPackDetails {
+    min-height: 0;
+    scroll-margin-top: 24rem;
+  }
+
+  .M_MerchPackMedia .Q_MerchPackPhoto {
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .M_MerchBalance {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .M_MerchStreakSummary {
+    flex-wrap: wrap;
+    gap: 8rem;
+  }
+
+  .C_MerchWeek .A_MerchAsset {
+    width: 34rem;
+    height: auto;
+  }
+
+  .M_MerchRow.M_ModerationCard {
+    gap: 10rem;
+    padding-inline: 14rem;
+  }
+
+  .M_MerchRules .M_MerchRow,
+  .M_MerchJournalEntry.M_MerchRow {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .M_MerchTask .M_ModerationActions {
+    align-self: flex-end;
+  }
+
+  .M_MerchRow .M_ModerationInfo,
+  .M_MerchTask .M_ModerationActions {
+    gap: 8rem;
+  }
+
+  .M_MerchRow .M_ModerationInfo > .A_MerchAsset {
+    width: 38rem;
+    height: auto;
+  }
+
+  .M_MerchTask .M_MerchProgress progress {
+    width: 72rem;
+  }
+
+  .M_MerchTask .M_ModerationActions > .A_MerchAsset {
+    width: 28rem;
+    height: auto;
+  }
+
+  .M_MerchRow .A_MerchTitle {
+    font-size: var(--FontSizeH5);
+  }
+}
+
+.O_FeedCard .M_StoryCardContent {
+  padding: 0;
+  color: inherit;
+}
+
+.O_FeedCard .M_StoryTags {
+  gap: 10rem;
+  padding: 5rem 0;
+}
+
+.M_FeedRow,
+.M_FeedReply,
+.M_FeedResponse {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10rem;
+  width: 100%;
+}
+
+.M_FeedRow,
+.M_FeedResponse {
+  flex-wrap: wrap;
+}
+
+.M_StoryCardContent .M_FeedRow {
+  align-items: flex-start;
+  padding-bottom: 10rem;
+}
+
+.M_FeedAuthor,
+.M_FeedAuthor > div {
+  display: flex;
+  gap: 15rem;
+  align-items: center;
+  font-size: var(--FontSizeH5);
+  font-weight: var(--FontWeightSemibold);
+}
+
+.M_FeedAuthor time {
+  opacity: .5;
+  font-size: var(--FontSizeBodyRegular);
+  font-weight: var(--FontWeightRegular);
+  line-height: 1.4;
+}
+
+.M_StoryCardContent .M_FeedAuthor > div {
+  flex-direction: column;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.M_StoryCardContent .A_AuthorAvatar {
+  width: 50rem;
+  height: 50rem;
+}
+
+.O_FeedCard .M_StoryCardActions {
+  height: auto;
+  padding: 10rem 0 0;
+}
+
+.O_FeedCard .M_VotingOptions { gap: 10rem; }
+.M_VotingOptionNormal { --vote-color: var(--Green); }
+.M_VotingOptionDisputed { --vote-color: var(--Yellow); }
+.M_VotingOptionAbnormal { --vote-color: var(--Pink); }
+
+.O_FeedCard .M_VotingOption {
+  background: var(--vote-color);
+  color: var(--Charcoal);
+  font-weight: 500;
+}
+
+.O_FeedCard .M_VotingResults .M_VotingOption:not(.M_VotingOptionChosen) {
+  background: var(--White);
+  box-shadow: inset 0 0 0 2rem currentColor;
+}
+
+.M_FeedRow .M_Filter {
+  height: 50rem;
+  padding: 10rem 15rem;
+  border: 1.5rem solid currentColor;
+}
+
+.M_FeedReply p {
+  padding-left: 50rem;
+  white-space: pre-line;
+  line-height: 1.4;
+}
+
+.M_FeedUseful {
+  display: flex;
+  align-items: center;
+  gap: 8rem;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+button.M_FeedUseful { cursor: pointer; }
+.M_FeedUseful img { width: 25rem; }
+
+.M_FeedResponse {
+  margin-top: 20rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.M_FeedResponse p { width: 100%; }
+
+.M_FeedResponse :is(input, span) {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 1;
+  height: 60rem;
+  padding: 0 20rem;
+  border: 1.5rem solid var(--Charcoal);
+  border-radius: var(--RadiusInput);
+  font: inherit;
+  color: inherit;
+  display: flex;
+  align-items: center;
+}
+
+.M_FeedResponse img,
+.M_FeedResponse .A_Button img {
+  box-sizing: content-box;
+  width: 50rem;
+  height: 50rem;
+  padding: 5rem;
+  border-radius: var(--RadiusRound);
+  background: var(--Blue);
+}
+
+@media (max-width: 767px) {
+  .M_FeedAuthor > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .M_FeedReply p { padding-left: 0; }
+  .M_FeedResponse :is(input, span) { font-size: var(--FontSizeUISmall); }
+}
+
+.O_FeedCard .M_VotingOption > span {
+  padding-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  line-height: 1;
+}
+
+.O_FeedCard .M_VotingOptions:not(.M_VotingResults) .M_VotingOption:hover {
+  color: var(--Charcoal);
+  background: var(--vote-color);
+}
+
+.O_FeedCard .M_FeedReply > div {
+  min-width: 0;
+}
+
+.O_FeedCard .M_FeedResponse input::placeholder {
+  color: var(--Charcoal);
+  opacity: .5;
+}
+
+.M_AdminTools {
+  margin: 15rem 0 -40rem;
+  line-height: 1.4;
+}
+
+.M_AdminTools summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.M_AdminTools > :not(summary) { margin-top: 30rem; }
+
+.S_AdminProfile .M_UserDetails {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.S_AdminProfile .A_CardTitle { white-space: normal; }
+
+.S_AdminProfile .M_ModerationSummary {
+  width: min(452rem, 100%);
+  color: var(--Charcoal);
+}
+
+.S_AdminProfile .M_ModerationCard {
+  background: var(--White);
+  color: var(--Charcoal);
+  padding-block: 15rem;
+}
+
+.M_ModerationInfo .M_TagIcon {
+  flex: none;
+  width: 50rem;
+  height: 50rem;
+  padding: 0;
+}
+
+.M_ModerationInfo .A_TagIcon {
+  width: 50rem;
+  height: 50rem;
+}
+
+.M_ModerationInfo .M_ModerationText { gap: 5rem; }
+
+.M_ModerationInfo .M_DateLabel {
+  opacity: .5;
+  line-height: 1.4;
+}
+
+.S_AdminProfile .M_ModerationActions {
+  gap: 10rem;
+}
+
+.M_ModerationActions .A_Button img {
+  width: 40rem;
+  height: 40rem;
+}
+
+.M_ModerationActions .C_Tags { flex-wrap: wrap; }
+
+.S_AdminProfile .M_ModerationActions :is(.A_StatusTag, .M_Tag) {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  height: 40rem;
+  padding: 0 10rem;
+  color: var(--Charcoal);
+  background: var(--White);
+  border: 2rem solid var(--Charcoal);
+  line-height: 1.4;
+}
+
+.S_AdminProfile .M_ModerationActions .A_StatusTag {
+  margin-right: 20rem;
+  border: none;
+  background: var(--CardColor);
+}
+
+.S_AdminProfile .M_LoadMoreButton {
+  width: fit-content;
+  margin-top: 20rem;
+  gap: 15rem;
+}
+
+.S_AdminProfile .M_LoadMoreButton .A_ButtonIcon { rotate: none; }
+
+@media (min-width: 768px) {
+  .S_AdminProfile .M_ModerationActions {
+    width: 515rem;
+    justify-content: flex-end;
   }
 }

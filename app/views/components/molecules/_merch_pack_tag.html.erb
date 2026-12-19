@@ -1,0 +1,3 @@
+<% color = pack[:color] == "blue" ? "SkyBlue" : pack[:color].camelize %>
+<%= render "components/molecules/tag", text: count_with_word(pack[:count], "предмет", "предмета", "предметов"),
+           modifier: "M_MerchPackTag M_Tag#{color}" %>

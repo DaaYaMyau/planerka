@@ -22,6 +22,6 @@ export default class extends Controller {
 
     this.buttonTarget.hidden = items.length <= this.limitValue
     this.buttonTarget.setAttribute("aria-expanded", this.expandedValue)
-    this.labelTarget.textContent = this.expandedValue ? "свернуть" : `показать все (${items.length})`
+    this.labelTarget.textContent = this.expandedValue ? "Свернуть" : `Показать все (${items.length})`
   }
 }

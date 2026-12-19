@@ -1,0 +1,52 @@
+<%= render layout: "components/superorganisms/merch_page", locals: { title: "Мои скрепки", balance: @paperclip_balance } do %>
+  <section class="O_MerchSection" aria-labelledby="merch-paperclips-heading">
+    <h2 class="A_Heading" id="merch-paperclips-heading">Мои скрепки</h2>
+
+    <div class="C_MerchPaperclips">
+      <div class="M_MerchCard M_MerchBalance">
+        <div>
+          <p class="A_Text">Твой баланс</p>
+          <%= render "components/molecules/merch_amount", amount: @paperclip_balance, icon: "paperclip_balance", modifier: "A_Heading" %>
+        </div>
+
+        <%= link_to profile_merch_path(anchor: "packs"), class: "M_LoadMoreButton M_MerchButton" do %>
+          Выбрать пак
+          <%= image_tag "merch/arrow_white.svg", alt: "", class: "A_ButtonIcon" %>
+        <% end %>
+
+        <p class="M_MerchStatus">Скрепки не сгорают. Баланс виден только тебе.</p>
+      </div>
+
+      <% if @transactions.any? %>
+        <ul class="C_MerchJournal" aria-label="История операций">
+          <% @transactions.each do |entry| %>
+            <% label = { "comment_usefulness" => "Полезный совет", "comment_usefulness_reversal" => "Снята отметка «Полезно»" }.fetch(entry.reason, "Операция со скрепками") %>
+            <li class="M_ModerationCard M_MerchRow M_MerchJournalEntry">
+              <div class="M_ModerationInfo">
+                <%= image_tag "merch/ledger_useful.svg", alt: "", class: "A_MerchAsset" %>
+                <div class="M_ModerationText">
+                  <p class="A_MerchSubtitle"><%= label %></p>
+                  <time class="M_MerchStatus" datetime="<%= entry.created_at.iso8601 %>">
+                    <% if entry.created_at.today? %>
+                      Сегодня
+                    <% else %>
+                      <%= image_tag "merch/calendar.svg", alt: "", class: "A_MerchAsset" %>
+                      <%= l(entry.created_at.to_date, format: "%-d %b %Y") %>
+                    <% end %>
+                  </time>
+                </div>
+              </div>
+              <%= render "components/molecules/merch_amount", amount: format("%+d", entry.amount), modifier: "A_MerchTitle" %>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="M_MerchCard M_MerchJournalEmpty">
+          Здесь появятся начисления за полезные комментарии и их отмены.
+        </p>
+      <% end %>
+    </div>
+
+    <%= render "components/molecules/merch_rules" %>
+  </section>
+<% end %>

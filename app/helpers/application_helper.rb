@@ -1,6 +1,6 @@
 module ApplicationHelper
   def feed_path(filters = {})
-    Rails.configuration.x.teaser ? admin_stories_path(filters) : root_path(filters)
+    Rails.configuration.x.teaser && current_user&.is_admin? ? admin_stories_path(filters) : root_path(filters)
   end
 
   def count_with_word(count, one, few, many)

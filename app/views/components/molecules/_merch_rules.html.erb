@@ -1,0 +1,13 @@
+<details class="M_MerchCard M_MerchRules">
+  <summary class="M_ModerationCard M_MerchRow">
+    <span class="M_ModerationInfo">
+      <%= image_tag "merch/rules.svg", alt: "", class: "A_MerchAsset" %>
+      <span class="A_MerchSubtitle">Правила получения скрепок</span>
+    </span>
+    <%= image_tag "merch/arrow_down.svg", alt: "", class: "A_MerchAsset A_MerchRulesArrow" %>
+  </summary>
+  <div class="M_MerchRulesBody">
+    <p>За каждую отметку «Полезно» на твоём комментарии начисляется <%= UsefulnessRewards::PAPERCLIPS_PER_MARK %> скрепок. Если отметку снимут, начисление отменится.</p>
+    <p>Задания из повестки и обмен скрепок на наборы пока недоступны.</p>
+  </div>
+</details>

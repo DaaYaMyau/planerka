@@ -39,11 +39,9 @@
   position: relative;
   text-decoration: none;
 }
-.A_NavigationLabel { position: relative; display: inline-block; }
 :is(a.A_TextLink, button.A_LinkButton,
   .O_Footer a.A_Link, .O_MenuBar a.A_Link, .A_StoryTitle a.A_Link,
-  .M_ModerationStat.A_Link)::after,
-.A_NavigationLabel::after {
+  .M_ModerationStat.A_Link)::after {
   content: "";
   position: absolute;
   left: 0;
@@ -61,8 +59,6 @@ a.M_NavigationTab .Q_TabBackground {
   transition: translate var(--MotionState) var(--MotionEase),
     opacity var(--MotionState) var(--MotionEase);
 }
-
-a.M_NavigationTab:focus-visible .A_NavigationLabel::after { transform: scaleX(1); }
 
 .M_ModerationCard {
   transition: background-color var(--MotionState) var(--MotionEase);
@@ -93,36 +89,31 @@ a.M_NavigationTab:focus-visible .A_NavigationLabel::after { transform: scaleX(1)
     background-color: var(--Pink);
     color: var(--White);
   }
-  .M_VotingOption:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  .M_VotingOption:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):not(.M_VotingResults .M_VotingOption) {
     background-color: var(--Violet);
     color: var(--White);
   }
-  .M_VotingOption:hover .A_VerdictIcon { scale: 1.12; }
-  .M_VotingOptionChosen:hover { background-color: var(--Violet); }
+  .M_VotingOption:not(.M_VotingResults .M_VotingOption):hover .A_VerdictIcon { scale: 1.12; }
+  .M_VotingResults .M_VotingOption:hover { scale: 1; }
 
   :is(a, button).A_Button:hover img { translate: 4px 0; }
   .M_FilterGroup .A_Button:hover img { translate: 3px 0; }
   .A_IconButton:hover img { scale: 1.1; }
   .A_SocialButton:hover img { translate: 0 -3px; }
-  .M_LoadMoreButton:hover .A_ButtonIcon { translate: 0 3px; }
-  .M_LoadMoreButton[aria-expanded="true"]:hover .A_ButtonIcon { translate: 0 -3px; }
+  .M_LoadMoreButton:where(:not(.M_MerchButton, :disabled, [aria-disabled="true"], [aria-busy="true"])):hover .A_ButtonIcon {
+    translate: 0 3px;
+  }
+  .M_LoadMoreButton[aria-expanded="true"]:where(:not(.M_MerchButton, :disabled, [aria-disabled="true"], [aria-busy="true"])):hover .A_ButtonIcon {
+    translate: 0 -3px;
+  }
   a.M_NavigationTab:not(:has(.A_NavigationLabel)):hover .Q_TabBackground {
     translate: 0 -3px;
     opacity: 0.85;
   }
-  a.M_NavigationTab:hover .A_NavigationLabel::after { transform: scaleX(1); }
-  .M_ModerationCard:has(a:hover, button:hover) {
-    background-color: color-mix(in srgb, var(--CardColor) 91%, var(--Violet));
-  }
-  .M_ModerationCard button.M_Tag:hover:not(:disabled) {
+  .S_AdminProfile .M_ModerationCard button.M_Tag:hover:not(:disabled) {
     background-color: var(--Violet);
     border-color: var(--Violet);
     color: var(--White);
-  }
-  .M_ModerationCard button.M_TagOutline:hover:not(:disabled) {
-    background-color: var(--White);
-    border-color: var(--White);
-    color: var(--Violet);
   }
 }
 
@@ -196,8 +187,7 @@ a.M_NavigationTab:focus-visible .A_NavigationLabel::after { transform: scaleX(1)
 }
 @media (hover: hover) and (pointer: fine) {
   :is(a.A_TextLink, button.A_LinkButton,
-    .O_Footer a.A_Link, .O_MenuBar a.A_Link, .A_StoryTitle a.A_Link,
-    .M_ModerationStat.A_Link):hover::after { transform: scaleX(1); }
+    .O_Footer a.A_Link, .O_MenuBar a.A_Link, .A_StoryTitle a.A_Link):hover::after { transform: scaleX(1); }
 }
 
 .O_HeaderNavigation,
@@ -367,3 +357,90 @@ html { scroll-behavior: auto; }
   .A_SocialButtonFooter:hover img.A_FooterSocialGlyph { translate: none; }
 }
 .A_SocialButton.A_SocialButtonFooter:active { background: var(--VioletPressed, #5f1eb8); }
+
+.S_MerchPage {
+  --MerchHoverTint: color-mix(in srgb, var(--Blue) 7%, var(--White));
+}
+
+.M_MerchPack {
+  transition: box-shadow var(--MotionFast) var(--MotionEase);
+}
+
+.M_MerchPack:has(.A_MerchPackButton:focus-visible) {
+  box-shadow: 0 6rem 18rem color-mix(in srgb, var(--Charcoal) 24%, transparent);
+}
+
+.Q_MerchPackPhoto img {
+  transform-origin: 28% 60%;
+  transition: scale var(--MotionState) var(--MotionEase);
+}
+
+.M_MerchTask .M_ModerationActions > .A_MerchAsset {
+  transition: translate var(--MotionFast) var(--MotionEase);
+}
+
+.M_MerchRules .A_MerchRulesArrow {
+  transition: rotate var(--MotionFast) var(--MotionEase);
+}
+
+.S_MerchPage :is(.M_MerchTask, .M_MerchRules summary):focus-visible {
+  background-color: var(--MerchHoverTint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .M_MerchPack:hover {
+    box-shadow: 0 6rem 18rem color-mix(in srgb, var(--Charcoal) 24%, transparent);
+  }
+
+  .A_MerchPackButton:hover:not([aria-current="true"]),
+  .S_MerchPage :is(.M_MerchTask, .M_MerchRules summary):hover {
+    background-color: var(--MerchHoverTint);
+  }
+
+  .M_MerchButton.M_LoadMoreButton:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]),
+  .A_MerchPackButton[aria-current="true"]:hover {
+    background-color: color-mix(in srgb, var(--Blue) 88%, var(--Charcoal));
+  }
+
+  .C_MerchTabs a:not([aria-current="page"]):hover .Q_TabBackground {
+    opacity: 0.9;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .M_MerchPack:hover .Q_MerchPackPhoto img {
+    scale: 1.04;
+  }
+
+  .M_MerchTask:hover .M_ModerationActions > .A_MerchAsset {
+    translate: 3rem 0;
+  }
+}
+
+.M_MerchBalanceFolder {
+  transition: rotate var(--MotionState) var(--MotionEase);
+}
+
+.M_MerchBalanceFolder .Q_DocumentSheet {
+  transition: translate var(--MotionState) var(--MotionEase);
+}
+
+.M_MerchFolderTag {
+  transition: rotate var(--MotionState) var(--MotionEase),
+    scale var(--MotionState) var(--MotionEase);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .W_MerchBalanceFolder:hover .M_MerchBalanceFolder {
+    rotate: 5deg;
+  }
+
+  .W_MerchBalanceFolder:hover .Q_DocumentSheet {
+    translate: 0 -4rem;
+  }
+
+  .W_MerchBalanceFolder:hover .M_MerchFolderTag {
+    rotate: -4deg;
+    scale: 1.06;
+  }
+}

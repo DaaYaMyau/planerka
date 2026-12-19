@@ -1,0 +1,90 @@
+<% content_for :title, "Приглашения" %>
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
+
+<%= render layout: "components/superorganisms/content_page", locals: { title: "Приглашения" } do %>
+  <%= link_to "Назад в профиль", profile_path, class: "A_TextLink A_Text" %>
+
+  <% if @invitation_url %>
+    <section class="W_Card W_CardForm" data-controller="copy-invitation">
+      <div class="M_FormField">
+        <%= label_tag :invitation_url, "Ссылка для получателя", class: "A_Label" %>
+        <%= text_field_tag :invitation_url, @invitation_url, readonly: true, class: "A_Input",
+                           data: { copy_invitation_target: "url" } %>
+      </div>
+      <div class="M_FormActions">
+        <button type="button" class="A_PillButton" data-action="copy-invitation#copy">Скопировать ссылку</button>
+      </div>
+      <p class="A_Text" role="status" data-copy-invitation-target="status">Скопируйте сейчас. В списке приглашений ссылка не сохраняется.</p>
+    </section>
+  <% end %>
+
+  <section class="W_Card W_CardForm">
+    <h2 class="A_Heading">Новое приглашение</h2>
+    <%= form_with model: @invite, class: "O_Form", data: { turbo: false } do |form| %>
+      <%= render "devise/shared/error_messages", resource: @invite %>
+      <div class="M_FormField">
+        <%= form.label :email, "Почта получателя", class: "A_Label" %>
+        <%= form.email_field :email, required: true, maxlength: 254, class: "A_Input" %>
+      </div>
+      <div class="M_FormActions">
+        <%= form.submit "Выдать приглашение", class: "A_PillButton" %>
+      </div>
+    <% end %>
+  </section>
+
+  <% if current_user.is_admin? %>
+    <section class="W_Card W_CardForm">
+      <h2 class="A_Heading">Кто может выдавать приглашения</h2>
+      <%= form_with url: admin_invitation_permission_path, method: :patch, class: "O_Form" do |form| %>
+        <div class="M_FormField">
+          <%= form.label :email, "Почта обычного пользователя", class: "A_Label" %>
+          <%= form.email_field :email, required: true, class: "A_Input" %>
+        </div>
+        <div class="M_FormActions">
+          <%= form.button "Разрешить", name: "allowed", value: "1", class: "A_PillButton" %>
+          <%= form.button "Снять право", name: "allowed", value: "0", class: "A_PillButton A_PillButtonOutline A_PillButtonOutlineOnCard" %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+
+  <section class="W_Card">
+    <h2 class="A_Heading">Выданные приглашения</h2>
+    <% if @invites.any? %>
+      <table class="C_Table C_TableWrap">
+        <thead>
+          <tr>
+            <th class="A_TableHead" scope="col">Кто пригласил</th>
+            <th class="A_TableHead" scope="col">Почта получателя</th>
+            <th class="A_TableHead" scope="col">Статус</th>
+            <th class="A_TableHead" scope="col">Действует до</th>
+            <th class="A_TableHead" scope="col">Управление</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @invites.each do |invite| %>
+            <% status = invite.status %>
+            <tr>
+              <td class="A_TableCell"><%= invite.inviter&.display_name || "Аккаунт удалён" %></td>
+              <td class="A_TableCell"><%= invite.email %></td>
+              <td class="A_TableCell">
+                <span class="A_StatusTag A_StatusTagOnTable"><%= t("invites.statuses.#{status}") %></span>
+                <% if invite.invitee %><p><%= invite.invitee.display_name %></p><% end %>
+              </td>
+              <td class="A_TableCell"><%= l(invite.expires_at, format: :short) %></td>
+              <td class="A_TableCell">
+                <% if status == :active && can?(:revoke, invite) %>
+                  <%= button_to "Отозвать", invite_path(invite), method: :delete, class: "A_LinkButton", form_class: "W_InlineForm" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="A_Text">Приглашений пока нет.</p>
+    <% end %>
+  </section>
+<% end %>

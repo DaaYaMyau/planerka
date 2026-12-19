@@ -32,7 +32,7 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
   test "в меню «Разобраться» вместо «Юр. вопросы»" do
     get root_url
 
-    assert_includes response.body, ">Разобраться</a>"
+    assert_select ".O_HeaderNavigation a[href=?]", articles_path, text: /Разобраться/i
     assert_not_includes response.body, "Юр. вопросы"
   end
 
@@ -41,6 +41,22 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
 
     assert_equal "/articles/pererabotki", article_path(@article)
     assert_response :success
+  end
+
+  test "просмотр считается на HTML странице, но отдельно от полезности" do
+    assert_no_difference "Usefulness.count" do
+      assert_difference -> { @article.reload.views_count }, 2 do
+        2.times { get article_url(@article) }
+      end
+    end
+
+    assert_no_difference -> { @article.reload.views_count } do
+      get articles_url
+      get article_url(@article, format: :json)
+      head article_url(@article)
+      get article_url(@article), headers: { "X-Sec-Purpose" => "prefetch" }
+      get article_url("net-takoy-stati")
+    end
   end
 
   test "гостя не пускают создавать статьи" do
@@ -73,6 +89,27 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to article_url(@article)
     assert_equal "Переработки и закон", @article.reload.title
+  end
+
+  test "админ управляет темами статьи через форму" do
+    sign_in users(:admin)
+    topic = tags(:salary)
+    profession = tags(:design)
+    get new_article_url
+    assert_select "input[name='article[tag_ids][]'][value=?]", topic.id.to_s
+    assert_select "input[name='article[tag_ids][]'][value=?]", profession.id.to_s, count: 0
+
+    post articles_url, params: { article: { title: "Новая", slug: "tema-dlya-stati", tag_ids: [ "", topic.id, profession.id ] } }
+    created = Article.find_by!(slug: "tema-dlya-stati")
+    assert_equal [ topic ], created.tags.to_a
+
+    created.tags << profession
+    get edit_article_url(created)
+    assert_select "input[name='article[tag_ids][]'][value=?][checked]", topic.id.to_s
+    patch article_url(created), params: { article: { tag_ids: [ "" ] } }
+
+    assert_redirected_to article_url(created)
+    assert_equal [ profession ], created.reload.tags.to_a
   end
 
   test "админ удаляет статью" do

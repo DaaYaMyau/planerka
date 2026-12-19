@@ -5,8 +5,8 @@
   <%= render "components/molecules/brand" %>
   <% if local_assigns.fetch(:subscription, true) %>
     <%= render "subscriptions/form", subscription: Subscription.new %>
-  <% else %>
-    <div></div>
+  <% elsif local_assigns[:action] %>
+    <%= action %>
   <% end %>
   <%= render "components/molecules/social_icons" %>
   <div class="M_SocialLinks">

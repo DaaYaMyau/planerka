@@ -4,6 +4,10 @@
   <%= render @article %>
 
   <div class="M_FormActions">
+    <% if can? :create, Usefulness %>
+      <%= render "components/molecules/usefulness_button", path: article_usefulness_path(@article),
+                 marked: current_user.usefulnesses.exists?(usefulable: @article) %>
+    <% end %>
     <% if can? :update, @article %>
       <%= link_to "Редактировать", edit_article_path(@article), class: "A_PillButton A_PillButtonLight" %>
     <% end %>

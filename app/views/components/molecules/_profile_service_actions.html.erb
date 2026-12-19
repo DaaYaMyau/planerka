@@ -1,0 +1,10 @@
+<% if can?(:index, Invite) || can?(:access, :admin) %>
+  <nav class="M_FormActions M_ProfileActions" aria-label="Инструменты профиля">
+    <% if can? :index, Invite %>
+      <%= link_to "Приглашения", invites_path, class: "A_PillButton A_PillButtonLight" %>
+    <% end %>
+    <% if can? :access, :admin %>
+      <%= link_to "Редакционная аналитика", admin_editorial_analytics_path, class: "A_PillButton A_PillButtonLight" %>
+    <% end %>
+  </nav>
+<% end %>

@@ -1,0 +1,13 @@
+<% marked = current_user && comment.usefulnesses.any? { |mark| mark.user_id == current_user.id } %>
+<%= turbo_frame_tag dom_id(comment, :usefulness) do %>
+  <% content = capture do %>
+    <%= image_tag marked ? "feed/marked.svg" : "feed/useful.svg", alt: "" %>
+    <span><%= comment.usefulnesses.size %></span>
+  <% end %>
+  <% if can?(:create, Usefulness) && comment.user_id != current_user.id %>
+    <%= button_to content, story_comment_usefulness_path(comment.story_id, comment), method: marked ? :delete : :post,
+                  class: "M_FeedUseful", aria: { label: "Полезно", pressed: !!marked } %>
+  <% else %>
+    <span class="M_FeedUseful" title="Полезно"><%= content %></span>
+  <% end %>
+<% end %>
