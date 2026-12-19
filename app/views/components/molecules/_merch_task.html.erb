@@ -1,0 +1,17 @@
+<%= link_to destination, class: "M_ModerationCard M_MerchRow M_MerchTask" do %>
+  <div class="M_ModerationInfo">
+    <%= image_tag "merch/task_#{icon}.svg", alt: "", class: "A_MerchAsset" %>
+    <div class="M_ModerationText">
+      <h3 class="A_MerchSubtitle"><%= title %></h3>
+      <p class="A_TextSmall"><%= description %></p>
+      <div class="M_MerchProgress">
+        <progress value="<%= progress %>" max="<%= total %>" aria-label="Пример прогресса"></progress>
+        <span><%= progress %>/<%= total %></span>
+      </div>
+    </div>
+  </div>
+  <span class="M_ModerationActions">
+    <%= render "components/molecules/merch_amount", amount: "+#{reward}", modifier: "A_MerchTitle" %>
+    <%= image_tag "merch/arrow_task.svg", alt: "", class: "A_MerchAsset" %>
+  </span>
+<% end %>

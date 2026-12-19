@@ -84,14 +84,40 @@
 
 .W_ErrorFolder {
   position: absolute;
-  left: 533.85rem;
-  top: 179.3rem;
+  left: 494.15rem;
+  top: 201.46rem;
   rotate: -9.42deg;
-  scale: 1.2218;
 }
 
-.W_ErrorFolder .M_FolderContent > * {
-  visibility: hidden;
+.W_ErrorFolder .M_CategoryFolder {
+  width: 437.404rem;
+  height: 199.764rem;
+}
+
+.W_ErrorFolder .M_FolderContent {
+  top: 90.41rem;
+  bottom: -53rem;
+  border-radius: var(--RadiusFolderLarge);
+}
+
+.W_ErrorFolder .Q_DocumentSheet {
+  width: 32%;
+  height: 45%;
+}
+
+.W_ErrorFolder .Q_DocumentSheetFirst {
+  left: 11.73%;
+  top: 20.12%;
+}
+
+.W_ErrorFolder .Q_DocumentSheetSecond {
+  left: 54.68%;
+  top: 22.2%;
+}
+
+.W_ErrorFolder .Q_DocumentSheetThird {
+  left: 34.67%;
+  top: 28.26%;
 }
 
 @media (max-width: 767px) {
@@ -138,8 +164,83 @@
   }
 
   .W_ErrorFolder {
-    left: 22rem;
-    top: 180rem;
-    scale: 0.4;
+    left: -18rem;
+    top: 160rem;
+    scale: 0.327;
   }
+}
+
+.W_MerchHero {
+  position: relative;
+  width: 1114rem;
+  margin: 0 auto;
+}
+
+.W_MerchBalanceFolder {
+  position: absolute;
+  top: 2.5rem;
+  left: 662.5rem;
+}
+
+.W_MerchContent {
+  display: grid;
+  gap: 110rem;
+  width: 1114rem;
+  margin: 0 auto;
+  padding: 110rem 0;
+}
+
+@media (max-width: 1023px) {
+  .W_MerchHero,
+  .W_MerchContent {
+    width: auto;
+    margin-inline: 24rem;
+  }
+
+  .W_MerchHero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360rem;
+    align-items: center;
+    gap: 20rem;
+    padding-bottom: 30rem;
+  }
+
+  .W_MerchBalanceFolder {
+    position: relative;
+    top: auto;
+    left: auto;
+    scale: 0.86;
+    min-width: 0;
+  }
+
+  .W_MerchContent {
+    gap: 50rem;
+    padding: 48rem 0 60rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .W_MerchHero {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16rem;
+    text-align: center;
+  }
+
+  .W_MerchBalanceFolder {
+    width: 360rem;
+    scale: 0.8;
+    text-align: left;
+  }
+}
+
+@media (max-width: 599px) {
+  .W_MerchContent {
+    margin-inline: 20rem;
+  }
+}
+
+.W_AdminHeader {
+  width: 1114rem;
+  max-width: 100%;
 }

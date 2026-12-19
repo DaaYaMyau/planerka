@@ -1,0 +1,14 @@
+<%= render layout: "components/superorganisms/merch_page", locals: { title: "Мерч", balance: @paperclip_balance } do %>
+  <section class="O_MerchSection" id="packs" aria-labelledby="merch-packs-heading">
+    <h2 class="A_Heading" id="merch-packs-heading">Выбери свой пак</h2>
+    <div class="C_MerchCatalog">
+      <div class="C_MerchPacks">
+        <% @packs.each do |key, pack| %>
+          <%= render "components/molecules/merch_pack", key: key, pack: pack, balance: @paperclip_balance,
+                     selected: pack == @selected_pack %>
+        <% end %>
+      </div>
+      <%= render "components/molecules/merch_pack_details", pack: @selected_pack, balance: @paperclip_balance %>
+    </div>
+  </section>
+<% end %>

@@ -1,0 +1,29 @@
+<header class="O_MerchHeader">
+  <div class="W_MerchHero">
+    <div class="M_MerchIntro">
+      <h1 class="A_PageTitle">Твой вклад<br>Твои подарки</h1>
+      <p class="A_TextSmall">Заходи на Планёрку, делись опытом<br>и собирай скрепки на вещи для дома</p>
+    </div>
+
+    <div class="W_MerchBalanceFolder">
+      <%= render layout: "components/molecules/category_folder",
+                 locals: { size: "large", color: "yellow", title: "Мои скрепки", more: true,
+                           image: "merch/hero_folder.svg", modifier: "M_MerchBalanceFolder" } do %>
+        <strong class="A_Heading"><%= balance %></strong>
+      <% end %>
+      <%= render "components/molecules/tag", icon: "merch/hero_clip.svg",
+                 modifier: "M_TagIcon M_TagViolet M_MerchFolderTag" %>
+    </div>
+  </div>
+
+  <nav class="C_MerchTabs" aria-label="Разделы мерча">
+    <% [
+      ["мерч", "merch", profile_merch_path],
+      ["моя повестка", "agenda", profile_merch_agenda_path],
+      ["мои скрепки", "balance", profile_merch_paperclips_path]
+    ].each do |label, tab, path| %>
+      <%= render "components/molecules/navigation_tab", image: "merch/tab_#{tab}.svg",
+                 text: label, href: path, light: !current_page?(path) %>
+    <% end %>
+  </nav>
+</header>

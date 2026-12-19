@@ -73,11 +73,6 @@
   animation-delay: -4.2s;
 }
 
-.Q_DecorCircleQuestion {
-  animation-duration: 5.2s;
-  animation-delay: -2.2s;
-}
-
 .M_Consent {
   transition: opacity 0.2s ease, visibility 0.2s;
 }

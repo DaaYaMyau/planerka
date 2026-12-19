@@ -1,0 +1,44 @@
+<aside class="M_MerchCard M_MerchPackDetails" id="merch-pack-details" aria-labelledby="merch-pack-title">
+  <div class="M_MerchPackName">
+    <h3 class="A_MerchTitle" id="merch-pack-title"><%= pack[:title] %></h3>
+    <%= render "components/molecules/merch_pack_tag", pack: pack %>
+  </div>
+
+  <% if pack[:items] %>
+    <ul class="C_MerchPackItems">
+      <% pack[:items].each do |icon, label| %>
+        <li><%= image_tag "merch/#{icon}.svg", alt: "", class: "A_MerchAsset" %> <%= label %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <p class="A_Text">Стоимость пака</p>
+    <%= render "components/molecules/merch_amount", amount: pack[:price], modifier: "A_MerchTitle" %>
+  </div>
+
+  <dl class="C_MerchPackTotals">
+    <div>
+      <dt>Твой баланс</dt>
+      <dd><%= render "components/molecules/merch_amount", amount: balance, icon: "paperclip_small" %></dd>
+    </div>
+    <div>
+      <dt>После обмена</dt>
+      <dd>
+        <% if balance >= pack[:price] %>
+          <%= render "components/molecules/merch_amount", amount: balance - pack[:price], icon: "paperclip_small" %>
+        <% else %>
+          —
+        <% end %>
+      </dd>
+    </div>
+  </dl>
+
+  <div>
+    <p class="M_MerchStatus"><%= image_tag "merch/clock.svg", alt: "", class: "A_MerchAsset" %> Обмен пока недоступен</p>
+    <button type="button" class="M_LoadMoreButton M_MerchButton" disabled>
+      Получить набор
+      <%= image_tag "merch/arrow_white.svg", alt: "", class: "A_ButtonIcon" %>
+    </button>
+  </div>
+</aside>

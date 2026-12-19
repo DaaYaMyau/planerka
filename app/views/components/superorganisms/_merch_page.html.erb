@@ -1,0 +1,10 @@
+<% content_for :title, title %>
+<% content_for :editorial_design, "true" %>
+<% content_for :blue_footer, "true" %>
+
+<div class="S_MerchPage">
+  <%= render "components/organisms/merch_header", balance: balance %>
+  <div class="W_MerchContent">
+    <%= yield %>
+  </div>
+</div>

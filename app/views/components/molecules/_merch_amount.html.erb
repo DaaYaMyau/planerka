@@ -1,0 +1,4 @@
+<span class="M_MerchAmount <%= local_assigns[:modifier] %>">
+  <%= amount %>
+  <%= image_tag "merch/#{local_assigns.fetch(:icon, "paperclip")}.svg", alt: "скрепок", class: "A_MerchAsset" %>
+</span>

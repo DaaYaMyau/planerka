@@ -49,7 +49,11 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     get root_url
 
     assert_includes response.body, "Анонимно"
-    assert_not_includes response.body, profiles(:boris).nickname
+    assert_select "#story_#{stories(:anonymous).id} .M_StoryCardContent" do
+      assert_select ".M_FeedAuthor", text: /Анонимно/
+      assert_select ".M_FeedAuthor", text: /#{profiles(:boris).nickname}/, count: 0
+    end
+    assert_select ".M_FeedReply a", text: profiles(:boris).nickname
   end
 
   test "у автора виден ник, а не email" do
@@ -59,7 +63,8 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, users(:anna).email
   end
 
-  test "у истории без картинки в карточке нет блока картинки" do
+  test "в ленте даже у истории с вложением нет блока картинки" do
+    stories(:published).update_column(:images, [ "photo.jpg" ])
     get root_url
 
     assert_select ".O_StoryCard", minimum: 1

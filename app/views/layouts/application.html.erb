@@ -24,7 +24,7 @@
     <%= javascript_importmap_tags %>
   </head>
 
-<body>
+<body data-controller="navigation-color"<% if content_for?(:editorial_design) %> class="S_EditorialDesign"<% end %>>
   <%= render "menubar" %>
 
   <% if notice.present? %>

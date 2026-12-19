@@ -32,7 +32,7 @@ class ArticlesControllerTest < ActionDispatch::IntegrationTest
   test "в меню «Разобраться» вместо «Юр. вопросы»" do
     get root_url
 
-    assert_includes response.body, ">Разобраться</a>"
+    assert_select ".O_HeaderNavigation a[href=?]", articles_path, text: /Разобраться/i
     assert_not_includes response.body, "Юр. вопросы"
   end
 

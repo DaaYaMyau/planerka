@@ -7,6 +7,9 @@
   --Orange: #f47c4c;
   --SkyBlue: #60cffe;
   --White: #ffffff;
+  --ElectricBlue: #3265d5;
+  --VividPurple: #603b9e;
+  --Charcoal: #2e293f;
 
   --FontText: "Gramatika", sans-serif;
   --FontHeading: "Inter Tight", sans-serif;
@@ -41,6 +44,23 @@
   --RadiusRound: 50%;
   --RadiusTag: 999px;
   --RadiusInput: 72rem;
+  --RadiusFolderLarge: 14.66rem;
+}
+
+.S_EditorialDesign {
+  --Blue: var(--ElectricBlue);
+  --Violet: var(--VividPurple);
+  --Pink: #ffa6d9;
+  --Yellow: #ffda70;
+  --Green: #76edaa;
+  --Orange: #ff9568;
+  --SkyBlue: #9de9ff;
+  --FontSizeH1: 76rem;
+  --FontSizeH3: 36rem;
+  --FontSizeH4: 28rem;
+  --FontSizeBodyLarge: 26rem;
+  --FontWeightSemibold: 600;
+  --FontWeightExtrabold: 800;
 }
 
 html {
@@ -49,6 +69,10 @@ html {
 
 html:has(.O_FooterBlue, .S_Splash, .S_NotFound) {
   background: var(--Blue);
+}
+
+html:has(.S_EditorialDesign :is(.O_FooterBlue, .S_Splash, .S_NotFound)) {
+  background: var(--ElectricBlue);
 }
 
 @media (max-width: 767px) {
@@ -103,4 +127,10 @@ body {
 .tag--violet {
   background: var(--Violet);
   color: var(--White);
+}
+
+@media (max-width: 1023px) {
+  html:has(.S_MerchPage) {
+    font-size: min(1px, calc(100vw / 402));
+  }
 }

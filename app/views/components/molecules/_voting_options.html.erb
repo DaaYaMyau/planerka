@@ -1,11 +1,12 @@
 <% my_vote = user_signed_in? && story.votes.find { |vote| vote.user_id == current_user.id } %>
 <% stats = story.vote_stats if my_vote || (user_signed_in? && cannot?(:create, Vote)) %>
-<div class="M_VotingOptions">
+<% feed = local_assigns[:feed] %>
+<div class="<%= class_names("M_VotingOptions", "M_VotingResults" => stats.present?) %>">
   <% Vote::LABELS.each do |verdict, label| %>
     <% chosen = my_vote && my_vote.verdict == verdict %>
-    <% classes = class_names("M_VotingOption", "M_VotingOptionChosen" => chosen) %>
+    <% classes = class_names("M_VotingOption", "M_VotingOption#{verdict.camelize}" => feed, "M_VotingOptionChosen" => chosen) %>
     <% content = capture do %>
-      <%= image_tag "feed/verdict_#{verdict}.svg", alt: "", class: "A_VerdictIcon" %>
+      <%= image_tag "feed/#{feed ? "vote" : "verdict"}_#{verdict}.svg", alt: "", class: "A_VerdictIcon" %>
       <span><%= label.downcase %></span>
       <% if stats %>
         <span class="A_VotePercentage"><%= stats[verdict] %>%</span>
@@ -24,7 +25,7 @@
     <% end %>
   <% end %>
 
-  <% if stats %>
+  <% if stats && !feed %>
     <span class="A_Text M_VoteCount"><%= count_with_word(story.votes.size, "голос", "голоса", "голосов") %></span>
   <% end %>
 </div>

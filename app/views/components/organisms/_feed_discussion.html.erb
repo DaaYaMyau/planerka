@@ -1,0 +1,46 @@
+<% newest = local_assigns.fetch(:newest, false) %>
+<% comments = story.comments.sort_by { |item| [ newest ? 0 : item.usefulnesses.size, item.created_at, item.id ] }.reverse %>
+<%= turbo_frame_tag dom_id(story, :discussion) do %>
+  <div class="C_FeedDiscussion" data-controller="discussion">
+    <div class="M_FeedRow">
+      <h3 class="A_StoryTitle">Комментарии (<%= comments.size %>)</h3>
+      <% if comments.size > 1 %>
+        <label class="M_Filter">
+          <%= image_tag "feed/sort.svg", alt: "", class: "A_FilterIcon A_FilterIconSortIcon" %>
+          <%= select_tag dom_id(story, :sort), options_for_select([["сначала популярные", "popular"], ["сначала новые", "new"], ["сначала старые", "old"]], newest ? "new" : "popular"),
+                         class: "A_FilterSelect", "aria-label": "Сортировка комментариев", data: { action: "discussion#sort" } %>
+          <%= image_tag "feed/chevron.svg", alt: "", class: "A_ChevronDown" %>
+        </label>
+      <% end %>
+    </div>
+    <div class="C_FeedReplies" data-discussion-target="list">
+      <% comments.each_with_index do |item, index| %>
+        <article class="M_FeedReply" data-posted="<%= item.created_at.to_f %>" data-id="<%= item.id %>" <%= "hidden" if index >= 2 %>>
+          <div>
+            <%= render "components/molecules/feed_author", record: item, user: item.user %>
+            <p><%= item.body %></p>
+          </div>
+          <%= render "components/molecules/feed_usefulness", comment: item %>
+        </article>
+      <% end %>
+    </div>
+    <button class="A_FeedDisclosure" type="button" data-discussion-target="more" data-action="discussion#more" hidden>
+      <span></span><%= image_tag "feed/expand.svg", alt: "" %>
+    </button>
+    <% if can?(:create, Comment) %>
+      <%= form_with model: [story, local_assigns[:draft] || Comment.new], class: "M_FeedResponse" do |form| %>
+        <% if form.object.errors.any? %>
+          <p role="alert"><%= form.object.errors[:body].to_sentence %></p>
+        <% end %>
+        <%= form.text_field :body, id: dom_id(story, :response), placeholder: "Поделись своим опытом", "aria-label": "Комментарий", required: true, maxlength: 2000, pattern: ".*\\S.*", autocomplete: "off" %>
+        <%= form.button class: "A_Button", "aria-label": "Отправить комментарий" do %>
+          <%= image_tag "feed/submit.svg", alt: "" %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <%= link_to new_user_session_path, class: "M_FeedResponse", data: { turbo_frame: "_top" } do %>
+        <span>Войдите, чтобы поделиться опытом</span><%= image_tag "feed/submit.svg", alt: "" %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

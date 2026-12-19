@@ -1,0 +1,13 @@
+<% reply = record.is_a?(Comment) %>
+<% profile = user&.profile %>
+<div class="M_FeedAuthor">
+  <%= image_tag profile&.avatar&.url || (reply ? "feed/reply.svg" : "feed/author.svg"), alt: "", class: "A_AuthorAvatar" %>
+  <div>
+    <% if reply && profile %>
+      <%= link_to profile.nickname, public_profile_path(profile), class: "A_Link", data: { turbo_frame: "_top" } %>
+    <% else %>
+      <span><%= user ? user.display_name : "Анонимно" %></span>
+    <% end %>
+    <time datetime="<%= record.created_at.iso8601 %>"><%= reply ? "#{time_ago_in_words(record.created_at)} назад" : l(record.created_at.to_date, format: "%-d %b %Y") %></time>
+  </div>
+</div>

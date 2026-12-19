@@ -60,5 +60,8 @@ Rails.application.routes.draw do
   get "rules", to: "pages#rules"
   get "privacy", to: "pages#privacy"
   resource :profile, only: %i[ show edit update ]
+  get "profile/merch", to: "merch#index", as: :profile_merch
+  get "profile/merch/agenda", to: "merch#agenda", as: :profile_merch_agenda
+  get "profile/merch/paperclips", to: "merch#paperclips", as: :profile_merch_paperclips
   resources :public_profiles, path: "people", only: :show
 end

@@ -1,0 +1,27 @@
+<article class="O_StoryCard O_FeedCard" id="<%= dom_id(story) %>">
+  <div class="M_StoryCardContent" data-controller="story-preview">
+    <div class="M_FeedRow">
+      <%= render "components/molecules/feed_author", record: story, user: (story.user unless story.anonymous?) %>
+      <%= link_to story, "aria-label": "Читать историю «#{story.title}»" do %>
+        <%= image_tag "feed/moreicon.svg", alt: "", class: "A_FeedMore" %>
+      <% end %>
+    </div>
+    <h2 class="A_StoryTitle"><%= link_to story.title, story, class: "A_Link" %></h2>
+    <% if story.tags.any? %>
+      <div class="M_StoryTags">
+        <% story.tags.each do |tag| %>
+          <span class="A_StatusTag A_StatusTag<%= (tag.color.presence || "pink").camelize %>"><%= tag.name %></span>
+        <% end %>
+      </div>
+    <% end %>
+    <p class="A_StoryText" id="<%= dom_id(story, :body) %>" data-story-preview-target="text"><%= story.body %></p>
+    <button type="button" class="A_FeedDisclosure" data-story-preview-target="toggle" data-action="story-preview#toggle"
+            aria-expanded="false" aria-controls="<%= dom_id(story, :body) %>" hidden>
+      <span>Развернуть</span><%= image_tag "feed/expand.svg", alt: "" %>
+    </button>
+    <%= turbo_frame_tag dom_id(story, :voting), class: "M_StoryCardActions" do %>
+      <%= render "components/molecules/voting_options", story: story, feed: true %>
+    <% end %>
+  </div>
+  <%= render "components/organisms/feed_discussion", story: story %>
+</article>

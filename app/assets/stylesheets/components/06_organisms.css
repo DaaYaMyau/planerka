@@ -27,6 +27,33 @@
   margin-top: 2rem;
 }
 
+.O_SplashFooter > .M_LoadMoreButton {
+  justify-self: center;
+  margin-top: 2rem;
+  gap: 15rem;
+  color: var(--Charcoal);
+}
+
+.O_SplashFooter .A_Logo {
+  width: 39rem;
+  height: 24rem;
+}
+
+.O_SplashFooter .A_BrandTitle {
+  font-family: var(--FontHeading);
+  font-size: var(--FontSizeH4);
+  font-weight: var(--FontWeightSemibold);
+}
+
+.O_SplashFooter .A_BrandCaption {
+  white-space: nowrap;
+}
+
+.O_SplashFooter .A_EmailInput,
+.O_SplashFooter .A_EmailInput::placeholder {
+  color: var(--Charcoal);
+}
+
 .O_AboutHero {
   position: relative;
   box-sizing: border-box;
@@ -41,6 +68,12 @@
 
 .O_AboutHero > .A_Text {
   margin-top: 10rem;
+  font-size: var(--FontSizeBodyRegular);
+  line-height: 1.4;
+}
+
+.O_AboutHero .A_HeroTitle {
+  font-weight: var(--FontWeightExtrabold);
 }
 
 .O_ProjectMission .W_Section {
@@ -48,7 +81,35 @@
 }
 
 .O_ProjectMission .W_TaggedBlock {
-  width: 540rem;
+  width: 516rem;
+}
+
+.O_ProjectMission .W_TaggedBlock > .A_Text,
+.O_ProjectRules .W_RulesBlockNarrow > .A_Text,
+.O_ProjectRules .M_RulesHeading .A_Text,
+.O_ProjectRules .M_ModerationContent .A_Text,
+.O_HowItWorks .M_StepContent .A_Text,
+.O_ProjectTeam .M_TeamCard > .A_Text,
+.S_AboutPage .A_TextSmall {
+  font-size: var(--FontSizeBodyRegular);
+  line-height: 1.4;
+}
+
+.O_ProjectRules .W_RulesBlockNarrow > .A_Text {
+  width: min(562rem, 100%);
+}
+
+.S_EditorialDesign .A_SubscribeButton {
+  min-width: 0;
+  padding-inline: 5rem;
+}
+
+.S_EditorialDesign .M_FooterContacts > .A_Text {
+  white-space: nowrap;
+}
+
+.S_EditorialDesign .O_Footer .W_SubscriptionForm {
+  margin-top: 0;
 }
 
 .O_HowItWorks .W_Section {
@@ -108,7 +169,7 @@
 
 .O_Footer .A_EmailInput,
 .O_Footer .A_EmailInput::placeholder {
-  color: var(--Violet);
+  color: var(--Charcoal);
 }
 
 .O_Footer .A_SubscribeButton {
@@ -138,22 +199,26 @@
   align-items: center;
   gap: 110rem;
   padding: 210rem 0 160rem;
-  border-radius: var(--RadiusXS) var(--RadiusXS) 0 0;
   background: var(--Blue);
   color: var(--White);
   text-align: center;
 }
 
 .O_StoriesFeed .W_Section {
-  gap: 40rem;
+  gap: 30rem;
   padding: 110rem 0;
+}
+
+.O_StoriesFeed .M_LoadMoreButton {
+  width: fit-content;
+  gap: 15rem;
 }
 
 .O_StoriesFilters {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 1129rem;
+  width: 1114rem;
   color: var(--White);
 }
 
@@ -219,13 +284,6 @@
   position: absolute;
   inset: 0;
   color: var(--White);
-}
-
-.O_NotFound > .M_LoadMoreButton {
-  position: absolute;
-  left: 50%;
-  top: 717rem;
-  translate: -50% 0;
 }
 
 .O_MobileNavigation {
@@ -386,7 +444,85 @@
     width: 100%;
   }
 
-  .O_NotFound > .M_LoadMoreButton {
-    top: 650rem;
+  .O_SplashFooter > .M_LoadMoreButton {
+    position: absolute;
+    top: -99rem;
+    align-self: center;
   }
+}
+
+.O_MerchHeader {
+  box-sizing: border-box;
+  position: relative;
+  min-height: 566rem;
+  padding-top: 180rem;
+  border-radius: var(--RadiusXS) var(--RadiusXS) 0 0;
+  background: var(--Blue);
+}
+
+.O_MerchSection {
+  display: grid;
+  gap: 30rem;
+}
+
+@media (max-width: 1023px) {
+  .O_MerchHeader {
+    min-height: 0;
+    padding-top: 104rem;
+  }
+
+  body:has(.S_MerchPage) .O_HeaderNavigation {
+    display: none;
+  }
+
+  body:has(.S_MerchPage) .O_MobileNavigation {
+    display: block;
+  }
+
+  body:has(.S_MerchPage) .O_Footer {
+    flex-direction: column;
+    gap: 40rem;
+    padding: 36rem 24rem;
+  }
+}
+
+.O_FeedCard {
+  gap: 40rem;
+  padding: 20rem 30rem;
+  color: var(--Charcoal);
+  overflow-wrap: anywhere;
+}
+
+.O_HeroSection .A_HeroTitle {
+  font-weight: var(--FontWeightExtrabold);
+  line-height: normal;
+}
+
+.O_HeroSection .A_Text {
+  font-size: var(--FontSizeBodyRegular);
+  line-height: 1.4;
+}
+
+.O_HeroSection .M_TagLarge {
+  color: var(--Charcoal);
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .O_FeedCard { padding: 20rem 15rem; }
+}
+
+[data-blue-navigation] :is(.O_HeaderNavigation, .O_MenuBar, .A_MobileTab) {
+  background-color: var(--Blue);
+}
+
+/* Сохраняем контраст активной вкладки на синей панели. */
+[data-blue-navigation] .O_HeaderNavigation .M_NavigationTab:not(.M_NavigationTabLight) .Q_TabBackground {
+  filter: hue-rotate(43deg) saturate(.8) brightness(.82);
+}
+
+.O_MobileNavigation {
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }

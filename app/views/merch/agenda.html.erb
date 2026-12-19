@@ -1,0 +1,45 @@
+<%= render layout: "components/superorganisms/merch_page", locals: { title: "Моя повестка", balance: @paperclip_balance } do %>
+  <section class="O_MerchSection" aria-labelledby="merch-agenda-heading">
+    <h2 class="A_Heading" id="merch-agenda-heading">Моя повестка</h2>
+
+    <div class="M_MerchCard M_MerchStreak">
+      <h3 class="A_MerchTitle">Заглянуть на Планёрку</h3>
+      <p>2 скрепки за ежедневный вход и ещё 6 за семь дней подряд</p>
+      <ul class="C_MerchWeek" aria-label="Пример отметок за неделю">
+        <% [
+          ["Пн", "missed", "пропуск"],
+          ["Вт", "missed", "пропуск"],
+          ["Ср", "done", "вход засчитан"],
+          ["Чт", "done", "вход засчитан"],
+          ["Пт", "today", "сегодня"],
+          ["Сб", "upcoming", "предстоящий день"],
+          ["Вс", "upcoming", "предстоящий день"]
+        ].each do |day, state, description| %>
+          <li><%= day %> <%= image_tag "merch/day_#{state}.svg", alt: description, class: "A_MerchAsset" %></li>
+        <% end %>
+      </ul>
+      <div class="M_MerchStreakSummary">
+        <p>Пример: 3 из 7 дней подряд</p>
+        <p>Пример награды: <%= render "components/molecules/merch_amount", amount: 8, icon: "agenda_clip" %></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="O_MerchSection" aria-labelledby="merch-tasks-heading">
+    <div class="M_MerchTasksHeader">
+      <h2 class="A_Heading" id="merch-tasks-heading">На этой неделе</h2>
+      <p class="A_TextSmall">Предпросмотр заданий. Награды пока не начисляются.</p>
+    </div>
+
+    <% stories = root_path(anchor: "stories") %>
+    <% [
+      { title: "Как по-твоему?", description: "Оцени 10 разных историй", icon: "vote", progress: 7, total: 10, reward: 10, destination: stories },
+      { title: "Держу в курсе", description: "Прочитай 3 рабочие истории", icon: "read", progress: 2, total: 3, reward: 10, destination: stories },
+      { title: "Есть вопрос", description: "Поделись своей историей в Планёрке", icon: "write", progress: 0, total: 1, reward: 15, destination: new_story_path },
+      { title: "Общее мнение", description: "Напиши комментарий под историей", icon: "comment", progress: 0, total: 1, reward: 10, destination: stories }
+    ].each do |task| %>
+      <%= render "components/molecules/merch_task", **task %>
+    <% end %>
+    <%= render "components/molecules/merch_rules" %>
+  </section>
+<% end %>

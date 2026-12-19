@@ -35,7 +35,7 @@ class Story < ApplicationRecord
     published.with_tag(filters[:profession]).with_tag(filters[:topic]).with_tag(filters[:stage])
              .with_grade(filters[:grade])
              .search(filters[:q])
-             .includes(:comments, user: :profile, votes: { user: :profile })
+             .preload(:tags, :votes, user: :profile, comments: [ :usefulnesses, { user: :profile } ])
              .sorted(filters[:sort])
   end
 

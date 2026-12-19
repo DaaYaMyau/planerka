@@ -45,3 +45,12 @@
     border-radius: 0;
   }
 }
+
+.S_MerchPage {
+  background: var(--Violet);
+  color: var(--White);
+}
+
+.S_AdminProfile {
+  border-radius: 0;
+}
